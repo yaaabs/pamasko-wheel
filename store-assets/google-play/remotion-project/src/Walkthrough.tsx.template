@@ -1,0 +1,50 @@
+import {useEffect, useState} from 'react';
+import {AbsoluteFill, cancelRender, continueRender, delayRender, Img,
+  interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+
+type Scene = {screen: string; seconds: number; title: string; text: string};
+type Props = {scenes: Scene[]; label: string};
+
+const Shot = ({scene, index, count, label}: {scene: Scene; index: number; count: number; label: string}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  return <AbsoluteFill style={{backgroundColor: '#F4E9D4', color: '#123D32',
+    fontFamily: 'Pamasko, sans-serif', opacity: interpolate(frame, [0, fps / 3], [0, 1],
+      {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+    <div style={{position: 'absolute', left: 100, top: 68, display: 'flex', alignItems: 'center', gap: 22}}>
+      <Img src={staticFile('mark.png')} style={{width: 90, height: 90, objectFit: 'contain'}} />
+      <span style={{fontSize: 30, fontWeight: 700}}>PAMASKO WHEEL / {label}</span>
+    </div>
+    <div style={{position: 'absolute', left: 100, top: 250, width: 1020}}>
+      <h1 style={{fontSize: 76, lineHeight: 1.12, margin: '0 0 40px', fontWeight: 700}}>{scene.title}</h1>
+      <p style={{fontSize: 42, lineHeight: 1.45, margin: 0}}>{scene.text}</p>
+    </div>
+    <Img src={staticFile(`screenshots/${scene.screen}`)} style={{position: 'absolute', right: 120,
+      top: 60, height: 940, width: 'auto', border: '5px solid #D6C8B2'}} />
+    <div style={{position: 'absolute', left: 100, bottom: 85, fontSize: 25, color: '#4B6559'}}>
+      <p>Screenshot walkthrough · Browser preview</p>
+      <p>{index + 1} / {count}</p>
+    </div>
+  </AbsoluteFill>;
+};
+
+export const Walkthrough = ({scenes, label}: Props) => {
+  const {fps} = useVideoConfig();
+  const [fontHandle] = useState(() => delayRender('Loading bundled Pamasko font'));
+  useEffect(() => {
+    const face = new FontFace('Pamasko', `url(${staticFile('PamaskoDisplay.ttf')})`);
+    face.load().then(font => {document.fonts.add(font); continueRender(fontHandle);})
+      .catch(error => cancelRender(error));
+  }, [fontHandle]);
+  let cursor = 0;
+  return <AbsoluteFill style={{backgroundColor: '#F4E9D4'}}>
+    {scenes.map((scene, index) => {
+      const from = cursor;
+      cursor += scene.seconds * fps;
+      return <Sequence key={`${index}-${scene.screen}`} name={scene.title}
+        from={from} durationInFrames={scene.seconds * fps}>
+        <Shot scene={scene} index={index} count={scenes.length} label={label} />
+      </Sequence>;
+    })}
+  </AbsoluteFill>;
+};

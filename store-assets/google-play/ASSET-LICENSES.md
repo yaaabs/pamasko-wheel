@@ -11,3 +11,5 @@ Do not redistribute Windows fonts, franchise imagery, dialogue, or unlicensed fo
 `design/pamasko-mark-transparent.png` is a background-removal edit of the existing mark made with the built-in image tool on 2026-12-06. The original source is retained.
 
 `video/tutorial-en.webm` uses the current app screenshots and bundled font only. It contains no music, narration, or external footage. `video/tutorial.json` and `video/player.html` are its source.
+
+The tutorial and promo MP4s were rendered with Remotion 4.0.548. They use the same app screenshots and licensed font, with no external footage or audio. The project template retains the installed Remotion package license and records the reviewed skill revision; raw skill files are not redistributed.

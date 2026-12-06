@@ -1,0 +1,9 @@
+node_modules/
+public/
+renders/
+recordings/
+.agents/
+.env
+.env.*
+*.log
+.DS_Store

@@ -1,0 +1,22 @@
+import {Composition} from 'remotion';
+import tutorial from '../public/tutorial.json';
+import {Walkthrough} from './Walkthrough';
+
+const promo = [
+  {...tutorial.scenes[0], seconds: 5},
+  {...tutorial.scenes[1], seconds: 5},
+  {...tutorial.scenes[2], seconds: 5},
+  {...tutorial.scenes[3], seconds: 5},
+  {...tutorial.scenes[4], seconds: 5},
+  {...tutorial.scenes[6], seconds: 5},
+];
+
+export const Root = () => <>
+  <Composition id="PamaskoTutorial" component={Walkthrough}
+    width={1920} height={1080} fps={24}
+    durationInFrames={tutorial.scenes.reduce((sum, scene) => sum + scene.seconds * 24, 0)}
+    defaultProps={{scenes: tutorial.scenes, label: 'HOW TO PLAY'}} />
+  <Composition id="PamaskoPromo" component={Walkthrough}
+    width={1920} height={1080} fps={24} durationInFrames={720}
+    defaultProps={{scenes: promo, label: 'A QUICK LOOK'}} />
+</>;

@@ -50,14 +50,15 @@
       720
     ]
   },
-  "video_status": "SCREENSHOT_TUTORIAL_RENDERED_NATIVE_RECORDING_PENDING",
+  "video_status": "REMOTION_SCREENSHOT_TUTORIAL_AND_PROMO_RENDERED_NATIVE_FOOTAGE_PENDING",
   "tutorial": {
-    "file": "video/tutorial-en.webm",
+    "file": "video/tutorial-en.mp4",
     "duration_seconds": 60,
     "width": 1920,
     "height": 1080,
-    "format": "WebM",
+    "format": "H.264 MP4",
     "audio": false,
-    "type": "captioned current-source screenshot walkthrough"
+    "type": "captioned current-source screenshot walkthrough",
+    "fps": 24
   }
 }

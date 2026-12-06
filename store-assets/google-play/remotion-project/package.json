@@ -1,0 +1,30 @@
+{
+  "name": "pamasko-wheel-marketing",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "assets": "node scripts/sync-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts --no-open",
+    "compositions": "remotion compositions src/index.ts",
+    "still": "remotion still src/index.ts PamaskoTutorial renders/tutorial-preview.png --frame=48",
+    "render:tutorial": "remotion render src/index.ts PamaskoTutorial renders/pamasko-tutorial-en.mp4 --codec=h264 --pixel-format=yuv420p --crf=20 --concurrency=2 --is-production=false",
+    "render:promo": "remotion render src/index.ts PamaskoPromo renders/pamasko-promo-en.mp4 --codec=h264 --pixel-format=yuv420p --crf=20 --concurrency=2 --is-production=false"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "remotion": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@remotion/renderer": {
+      "ws": "8.23.1"
+    }
+  }
+}

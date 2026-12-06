@@ -17,8 +17,10 @@ python store-assets/google-play/tools/validate_assets.py
 
 The screenshot compositions use real app captures; the headlines and layout are separate from the captured UI. Captures are from browser QA rather than the final Android candidate. Replace/approve them from a native run before publishing. See [asset specifications](asset-specs.json) and [remaining checks](validation-report.json).
 
-Open [preview.html](preview.html) to browse the assets. [WORKFLOW.md](WORKFLOW.md) describes the portable structure and proposed video workspace. [asset-specs.json](asset-specs.json) contains format rules; [validation-report.json](validation-report.json) contains export hashes and format results. Fonts and their license are bundled under `design/fonts/`.
+Open [preview.html](preview.html) to browse the assets. [WORKFLOW.md](WORKFLOW.md) describes the portable structure and separate video workspace. [asset-specs.json](asset-specs.json) contains format rules; [validation-report.json](validation-report.json) contains export hashes and format results. Fonts and their license are bundled under `design/fonts/`.
 
 See [ASSET-USAGE.md](ASSET-USAGE.md) for the official folder, placement recommendations, inventory, availability wording, and video status.
 
-[Watch the 60-second screenshot tutorial](video/tutorial-en.webm) · [Tutorial source and render instructions](video/README.md)
+[Watch the 60-second screenshot tutorial](video/tutorial-en.mp4) · [Tutorial source and render instructions](video/README.md)
+
+[Watch the 30-second screenshot promo](video/promo-en.mp4) · [Recreate the Remotion workspace](remotion-project/README.md)

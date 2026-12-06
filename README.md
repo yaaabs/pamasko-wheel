@@ -45,7 +45,7 @@ Screens shown are captured from the current app source in a browser preview. Fin
 3. Set the amounts, review the pool, and let the wheel pick the next gift.
 4. Hand out the gift and continue to the next turn.
 
-Need a reminder? **How to play** is available from the wheel and Settings. Watch the [60-second screenshot tutorial](store-assets/google-play/video/tutorial-en.webm) for a walkthrough of both modes. It has written captions and no audio.
+Need a reminder? **How to play** is available from the wheel and Settings. Watch the [60-second screenshot tutorial](store-assets/google-play/video/tutorial-en.mp4) for a walkthrough of both modes. It has written captions and no audio.
 
 ## Questions or feedback?
 

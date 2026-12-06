@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/remotion-dev/skills",
+  "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+  "path": "skills/remotion-best-practices",
+  "version": "4.0.548",
+  "install_scope": "sibling marketing workspace .agents/skills only",
+  "review": "PASS for local create/markup/render; optional updates, Elements, maps, and cloud are excluded",
+  "files_in_reviewed_bundle": 133,
+  "upstream_license_file_present": false,
+  "redistributed_skill_files": false,
+  "local_policy_override": "allow_implicit_invocation: false",
+  "dependency_override": {
+    "package": "@remotion/renderer > ws",
+    "version": "8.23.1",
+    "reason": "GHSA-37g9-w4hg-h9qr, patched from ws 8.23.0"
+  }
+}

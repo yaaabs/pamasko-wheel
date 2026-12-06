@@ -1,19 +1,33 @@
-# Pamasko Wheel tutorial
+# Pamasko Wheel videos
 
-This is a 60-second English screenshot walkthrough of Random and Budgeted modes. It uses the current source captures, with written instructions and no music or narration. It is not a recording of taps or a physical Android device.
+- [Tutorial](tutorial-en.mp4): 60 seconds, English captions, 1920 × 1080, 24 fps, H.264 MP4.
+- [Quick preview](promo-en.mp4): 30 seconds in the same format.
+- [Earlier WebM tutorial](tutorial-en.webm): retained for compatibility with the original browser recorder.
 
-Open `player.html` through a local HTTP server to play the source composition. The rendered WebM file is `tutorial-en.webm` in this directory.
+These use the current source screenshots and bundled font. They contain written instructions with no music or narration. They are screenshot walkthroughs, not recordings of live taps or a physical Android device.
 
-The sequence covers editing prizes, spinning and handling a result, setting up a Budgeted pool, reviewing totals and odds, reading a summary, finding How to play, and changing settings. `tutorial.json` is the editable script.
+The tutorial covers editing prizes, spinning and handling a result, setting up a Budgeted pool, reviewing totals and odds, reading a summary, finding How to play, and changing settings. `tutorial.json` is the editable script; [metadata.json](metadata.json) records delivered file hashes and format checks.
 
-## Render
+## Remotion source
 
-From the app repository root, point `PLAYWRIGHT_CORE_PATH` at an existing Playwright installation and `CHROME_PATH` at Chrome if it is not in the default Windows location. Run:
+The [versioned project template](../remotion-project/README.md) recreates the separate sibling workspace. From that workspace, run:
+
+```powershell
+npm run assets
+npm run typecheck
+npm run still
+npm run render:tutorial
+npm run render:promo
+```
+
+Review renders before copying selected outputs into this directory. Working renders, recordings, installed packages, and local agent settings stay outside the mobile repository.
+
+## Original browser recorder
+
+`player.html` remains an interactive preview of the earlier canvas composition. From the app repository root, point `PLAYWRIGHT_CORE_PATH` to an existing Playwright installation and optionally set `CHROME_PATH`, then run:
 
 ```powershell
 node store-assets/google-play/tools/render_tutorial.cjs dist/pamasko-wheel-tutorial-en.webm
 ```
 
-The renderer uses Chrome's canvas recorder. Rendering takes about one minute. Review the result before replacing the selected `video/tutorial-en.webm` delivery file. Keep working recordings and temporary renders under the ignored `recordings/` and `renders/` folders.
-
-No new package, API key, external footage, or music is needed. The font license and screenshot provenance are retained in the asset pack.
+The earlier recorder takes about one minute. No paid API, external footage, or music is used by either render workflow.

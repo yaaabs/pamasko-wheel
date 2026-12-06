@@ -22,6 +22,13 @@ def main():
             relative = path.relative_to(ROOT)
             if relative.parts[:2] in {('video', 'renders'), ('video', 'recordings')}:
                 continue
+            if any(part in {'node_modules', '.agents', '.git', '__pycache__'} for part in relative.parts):
+                continue
+            if relative.parts[:2] in {('remotion-project', 'public'), ('remotion-project', 'renders'),
+                                     ('remotion-project', 'recordings')}:
+                continue
+            if path.name == '.env' or (path.name.startswith('.env.') and path.name != '.env.example'):
+                continue
             if path.is_file() and '__pycache__' not in relative.parts and path.suffix != '.pyc':
                 archive.write(path, 'pamasko-wheel-assets/' + relative.as_posix())
     with zipfile.ZipFile(target) as archive:

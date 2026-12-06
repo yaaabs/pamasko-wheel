@@ -1,13 +1,32 @@
 {
-  "file": "tutorial-en.webm",
-  "format": "WebM",
+  "file": "tutorial-en.mp4",
+  "format": "H.264 MP4",
   "width": 1920,
   "height": 1080,
   "duration_seconds": 60,
   "audio": false,
-  "bytes": 2697636,
-  "sha256": "d86db7f5d4409defdc9436647811d3d8e7e387354d491d92cd8760392bbcd442",
-  "verification": "Chrome decoded video metadata and sought to 2, 28, and 57 seconds; sampled frames reviewed",
+  "bytes": 1970183,
+  "sha256": "4e37e5af1996ea61a6d700b0a5d59ed62fb320301d28a922d9839f0bf43f21e1",
+  "verification": "ffprobe: H.264, 1920x1080, 24 fps, 60 seconds, one video stream and no audio; Chrome playback and seeks at 2, 28, 57 seconds",
   "footage": "current-source browser screenshots",
-  "native_device_recording": false
+  "native_device_recording": false,
+  "legacy_webm": {
+    "file": "tutorial-en.webm",
+    "format": "WebM",
+    "bytes": 2697636,
+    "sha256": "d86db7f5d4409defdc9436647811d3d8e7e387354d491d92cd8760392bbcd442"
+  },
+  "fps": 24,
+  "renderer": "Remotion 4.0.548",
+  "promo": {
+    "file": "promo-en.mp4",
+    "format": "H.264 MP4",
+    "duration_seconds": 30,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "audio": false,
+    "bytes": 1431962,
+    "sha256": "1831db10fd5a696f1f61c6dad57796e78aed71a1600d5263761e45c51d06ec01"
+  }
 }
