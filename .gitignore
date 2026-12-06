@@ -1,0 +1,125 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+.npm/
+.yarn/cache/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/build/
+/eas-archive/
+*.apk
+*.aab
+*.ipa
+*.app/
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.keystore
+/credentials.json
+/secrets/
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*serviceAccount*.json
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# macOS
+.DS_Store
+*.pem
+Thumbs.db
+Desktop.ini
+
+# environment files (commit only sanitized examples)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# typescript
+*.tsbuildinfo
+
+/example/
+
+# generated native folders
+/ios
+/android
+
+# Tests and local tools
+/coverage/
+/.nyc_output/
+/.jest-cache/
+/test-results/
+/playwright-report/
+/blob-report/
+/.playwright-mcp/
+/.playwright/
+/playwright/.auth/
+/.maestro/tests/
+/.maestro/screenshots/
+/.maestro/videos/
+/.maestro/reports/
+
+# Machine-specific agent and editor state; project skills stay eligible for Git
+/.codex/
+/.claude/settings.json
+/.claude/settings.local.json
+/.claude/projects/
+/.vscode/
+/.agents/.cache/
+/.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Local session data and temporary files
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite3-journal
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.private.json
+/.cache/
+/tmp/
+/temp/
+
+# Local planning, audit evidence, and agent instructions
+/AGENTS.md
+/docs/*
+!/docs/ARCHITECTURE.md
+/markdown-files-from-chatgpt/
+/notes.local/
+/*.local.md
+
+# Superseded artwork and sound cues kept for local reference
+/assets/images/android-icon-background.png
+/assets/images/android-icon-foreground.png
+/assets/images/android-icon-monochrome.png
+/assets/sounds/prize-chime.wav
+/assets/sounds/wheel-start.wav

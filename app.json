@@ -1,0 +1,87 @@
+{
+  "expo": {
+    "name": "Pamasko Wheel",
+    "slug": "pamasko-wheel",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "pamaskowheel",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/expo.icon"
+    },
+    "android": {
+      "allowBackup": false,
+      "icon": "./assets/images/pamasko-android-icon.png",
+      "adaptiveIcon": {
+        "backgroundColor": "#123D32",
+        "foregroundImage": "./assets/images/pamasko-android-foreground.png",
+        "monochromeImage": "./assets/images/pamasko-android-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.yaaabs.pamaskowheel",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "output": "server",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76,
+          "android": {
+            "backgroundColor": "#123D32",
+            "image": "./assets/images/pamasko-android-foreground.png",
+            "imageWidth": 180
+          }
+        }
+      ],
+      "expo-sqlite",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-asset",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "owner": "yaaabs",
+    "extra": {
+      "supportEmail": "brianyabutech@gmail.com",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "5a22295b-0e28-4b26-bc2f-c0b270cf9af5"
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+# Use a disposable preview install without an active Budgeted session.
+appId: com.yaaabs.pamaskowheel
+---
+- launchApp
+- scrollUntilVisible:
+    element: '^Modes$'
+- tapOn: '^Modes$'
+- tapOn: '^Budgeted mode$'
+- scrollUntilVisible:
+    element: '^Review gift pool$'
+- tapOn: '^Review gift pool$'
+- scrollUntilVisible:
+    element: '^Start session$'
+- tapOn: '^Start session$'
+- scrollUntilVisible:
+    element: '^Spin for my gift$'
+- tapOn: '^Spin for my gift$'
+- assertVisible: '^Continue$'
+- copyTextFrom:
+    id: 'prize-result'
+- evalScript: ${output.savedResult = maestro.copiedText}
+- assertTrue: ${/₱[\d,]+/.test(output.savedResult)}
+- back
+- scrollUntilVisible:
+    element: '^Modes$'
+- tapOn: '^Modes$'
+- tapOn: '^Resume session$'
+- assertVisible: '^Continue$'
+- copyTextFrom:
+    id: 'prize-result'
+- assertTrue: ${maestro.copiedText === output.savedResult}
+- stopApp
+- launchApp
+- scrollUntilVisible:
+    element: '^Modes$'
+- tapOn: '^Modes$'
+- tapOn: '^Resume session$'
+- assertVisible: '^Continue$'
+- copyTextFrom:
+    id: 'prize-result'
+- assertTrue: ${maestro.copiedText === output.savedResult}
+- tapOn: '^Continue$'
+- assertVisible: '^Pass the phone$'
+- tapOn: '^Start turn 2$'
+- scrollUntilVisible:
+    element: '^End session$'
+- tapOn: '^End session$'
+- tapOn: '^End session now$'
+- assertVisible: '^Session ended early$'
+- assertVisible: '^1 gift awarded · 1 full turn$'
+- scrollUntilVisible:
+    element: '^19 gifts left · ₱[\d,]+$'
+- assertVisible: '^19 gifts left · ₱[\d,]+$'
+- scrollUntilVisible:
+    element: '^Back to home$'
+- tapOn: '^Back to home$'
+- scrollUntilVisible:
+    element: '^Modes$'
+- tapOn: '^Modes$'
+- tapOn: '^Session history$'
+- assertVisible: '^Ended early$'
+- tapOn:
+    text: '^View summary$'
+    index: 0
+- assertVisible: '^1 gift awarded · 1 full turn$'

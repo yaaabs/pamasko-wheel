@@ -1,0 +1,36 @@
+# Use a disposable preview install with the default wheel and no pending award.
+appId: com.yaaabs.pamaskowheel
+---
+- launchApp
+- scrollUntilVisible:
+    element: '^Spin$'
+- tapOn: '^Spin$'
+- assertVisible: '^Keep on wheel$'
+- back
+- assertNotVisible:
+    id: 'prize-result'
+- tapOn: '^Spin$'
+- assertVisible: '^Keep on wheel$'
+- copyTextFrom:
+    id: 'prize-result'
+- evalScript: ${output.savedResult = maestro.copiedText}
+- assertTrue: ${/₱[\d,]+/.test(output.savedResult)}
+- evalScript: ${output.amount = output.savedResult.match(/₱[\d,]+/)[0]}
+- stopApp
+- launchApp
+- assertVisible: '^Keep on wheel$'
+- copyTextFrom:
+    id: 'prize-result'
+- assertTrue: ${maestro.copiedText === output.savedResult}
+- tapOn: '${"^Remove prize of " + output.amount + " from wheel$"}'
+- scrollUntilVisible:
+    element: '${"^Undo removal of " + output.amount + "$"}'
+- tapOn: '${"^Undo removal of " + output.amount + "$"}'
+- assertNotVisible: '${"^Undo removal of " + output.amount + "$"}'
+- scrollUntilVisible:
+    element: '^Edit prizes$'
+- tapOn: '^Edit prizes$'
+- scrollUntilVisible:
+    element: '${"^Remove " + output.amount + "$"}'
+- assertVisible: '${"^Remove " + output.amount + "$"}'
+- tapOn: '^Done$'

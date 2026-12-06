@@ -1,0 +1,11 @@
+# Requires a separately built and installed Pamasko Wheel Android app.
+appId: com.yaaabs.pamaskowheel
+---
+- launchApp
+- scrollUntilVisible:
+    element: '^Modes$'
+- tapOn: '^Modes$'
+- assertVisible: 'Budgeted mode'
+- assertVisible: 'Session history'
+- back
+- assertVisible: '^Modes$'

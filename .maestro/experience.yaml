@@ -1,0 +1,27 @@
+# Use a disposable preview install on the Random wheel with no pending prize.
+appId: com.yaaabs.pamaskowheel
+---
+- launchApp
+- tapOn: '^(Settings|Mga setting)$'
+- tapOn: '^(Language|Wika), .+$'
+- tapOn: '^English$'
+- scrollUntilVisible:
+    element: '^How to play$'
+- tapOn: '^How to play$'
+- assertVisible: '^Spin the wheel, 1 of 3$'
+- tapOn: '^Next$'
+- assertVisible: '^Edit prizes, 2 of 3$'
+- tapOn: '^Next$'
+- assertVisible: '^Choose a mode, 3 of 3$'
+- tapOn: '^Done$'
+- assertVisible: '^Spin$'
+- tapOn: '^Settings$'
+- scrollUntilVisible:
+    element: '^Report a bug$'
+- tapOn: '^Report a bug$'
+- tapOn: '^Your message$'
+- inputText: 'The wheel stopped after I returned to the app.'
+- hideKeyboard
+- tapOn: '^Preview draft$'
+- assertVisible: 'Pamasko Wheel: Report a bug.*'
+- assertVisible: '^Open email$'
