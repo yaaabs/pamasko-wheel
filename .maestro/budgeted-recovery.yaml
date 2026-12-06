@@ -13,8 +13,8 @@ appId: com.yaaabs.pamaskowheel
     element: '^Start session$'
 - tapOn: '^Start session$'
 - scrollUntilVisible:
-    element: '^Spin for my gift$'
-- tapOn: '^Spin for my gift$'
+    element: '^Spin for the next gift$'
+- tapOn: '^Spin for the next gift$'
 - assertVisible: '^Continue$'
 - copyTextFrom:
     id: 'prize-result'
@@ -40,7 +40,7 @@ appId: com.yaaabs.pamaskowheel
     id: 'prize-result'
 - assertTrue: ${maestro.copiedText === output.savedResult}
 - tapOn: '^Continue$'
-- assertVisible: '^Pass the phone$'
+- assertVisible: '^Host the next turn$'
 - tapOn: '^Start turn 2$'
 - scrollUntilVisible:
     element: '^End session$'

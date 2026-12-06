@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_NATIVE_RECAPTURE_REQUIRED",
+  "locales": [
+    "en-US",
+    "fil-PH"
+  ],
+  "checked_on": "2026-12-06",
+  "source": "https://support.google.com/googleplay/android-developer/answer/9866151",
+  "assets": {
+    "icon": {
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "max_bytes": 1048576
+    },
+    "feature": {
+      "size": [
+        1024,
+        500
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    "screenshot": {
+      "size": [
+        1080,
+        1920
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "max_bytes": 8388608,
+      "count": 8
+    }
+  },
+  "video_working_sizes": {
+    "promo": [
+      1920,
+      1080
+    ],
+    "social": [
+      1080,
+      1920
+    ],
+    "thumbnail": [
+      1280,
+      720
+    ]
+  },
+  "video_status": "SCREENSHOT_TUTORIAL_RENDERED_NATIVE_RECORDING_PENDING",
+  "tutorial": {
+    "file": "video/tutorial-en.webm",
+    "duration_seconds": 60,
+    "width": 1920,
+    "height": 1080,
+    "format": "WebM",
+    "audio": false,
+    "type": "captioned current-source screenshot walkthrough"
+  }
+}

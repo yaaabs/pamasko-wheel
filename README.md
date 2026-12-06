@@ -1,42 +1,58 @@
 # Pamasko Wheel
 
-Pamasko Wheel is an Android-first, offline app for hosting a Filipino Christmas gift draw. The host enters the gift amounts and hands out the gifts in person. The interface is available in English and Filipino.
+## Pamasko, with a twist.
 
-| Mode | How it works |
-| --- | --- |
-| Random | Draw from the eligible prizes. Leave the winning amount on the wheel for another spin, or remove it and restore it later. |
-| Budgeted | Set the quantity of each prize, choose how many spins each person gets, and take turns drawing from the remaining gifts. Session history shows the results and any leftovers. |
+Set the gifts. Give it a spin.
 
-Expo SDK 58, React Native, Expo Router and TypeScript power the app. Expo SQLite stores wheel state and session history on the device. Expo Crypto supplies random bytes for an unbiased draw. Each eligible Random entry gets an equal chance. In Budgeted mode, the chance of drawing an amount follows its remaining quantity. The app saves each result before animating the wheel, so an interruption can recover the same prize. [Architecture](docs/ARCHITECTURE.md)
+![Pamasko Wheel — a festive wheel for Christmas gifts](store-assets/google-play/exports/en-US/feature-graphic.jpg)
 
-## Local development
+Pamasko Wheel helps you run a Christmas gift session from your phone. Set the cash-gift amounts, spin for each participant, and keep a record of the gifts you hand out.
 
-Use Node 22.13 or later in the Node 22 series and npm. Install an Expo Go version compatible with SDK 58 on your Android device.
+**Google Play release planned.** The app is in preview testing and is not available on Google Play yet. A launch date has not been announced.
 
-```sh
-npm ci
-npm run start:lan
-```
+## Two ways to play
 
-Connect the phone and computer to the same local network and scan the QR in Expo Go. For a connection through Expo's tunnel service, sign in to Expo CLI and run `npm run start:tunnel`. Share the temporary tunnel link with your testers. [Expo development server guide](https://docs.expo.dev/get-started/start-developing/)
+**Random** keeps things simple. Add your gift amounts and spin. Keep the selected amount on the wheel for another round, or remove it and bring it back later. Each eligible entry has an equal chance.
 
-| Command | Use |
-| --- | --- |
-| `npm start` | Start Metro in Expo Go mode. |
-| `npm run start:lan` | Start Expo Go over the local network with a fresh Metro cache. |
-| `npm run start:tunnel` | Start Expo Go over a temporary Expo tunnel. |
-| `npm run start:dev` | Connect an installed development build to Metro. |
-| `npm run android` · `npm run ios` | Reopen Expo Go on a device or simulator. |
-| `npm run web` | Start the web development entry point. |
-| `npm run verify` | Run ESLint, TypeScript and Jest. |
-| `npm run check:dependencies` | Check Expo SDK dependency compatibility. |
+**Budgeted** starts with what you have to give. Set each gift amount and its quantity, check the total and starting odds, then spin through your pool. Drawn gifts leave the pool, and saved summaries show what was awarded and what remains.
 
-## Testing and Android previews
+## Ready for Christmas. Even offline.
 
-`npm run verify` covers draw selection, inventory, session recovery, and UI behavior. Storage tests run the production SQL against temporary SQLite databases using Node. GitHub Actions runs the dependency and test checks on pushes to `main` and pull requests. The Android smoke flows live in [`.maestro/`](.maestro/).
+- **No account needed.** Set up and play on your device.
+- **Core play works offline.** Your gathering can keep going without a signal.
+- **English or Filipino.** Choose the language that feels natural.
+- **Your settings.** Choose your theme, spin speed, sound, and vibration.
+- **Pick up where you left off.** Saved results and sessions help you resume an interrupted round.
 
-The EAS `preview` profile produces a standalone APK for internal Android testing. Expo Go is the easiest way to try the source locally. Physical-device acceptance for the standalone build is in progress. Local testing focuses on Android. App data is stored on the device, so uninstalling the app or clearing its data can erase saved sessions. There is no cloud backup or synchronization.
+The host operates the app and provides the gifts in person. Pamasko Wheel selects and records gift results; it does not collect entry fees or transfer money.
 
-## Third-party assets
+## A look inside
 
-The Expo template notice, font and symbol licenses, and sound attribution are included. Licensing for the original Pamasko Wheel code is pending the owner's decision. [Third-party notices](THIRD-PARTY-NOTICES.md)
+<table>
+  <tr>
+    <td><img src="store-assets/google-play/exports/en-US/screenshots/01-wheel.png" alt="Current Pamasko Wheel with equal-width Edit prizes and Modes buttons and labeled How to play" width="260"></td>
+    <td><img src="store-assets/google-play/exports/en-US/screenshots/03-editor.png" alt="Edit the amounts on your gift wheel" width="260"></td>
+    <td><img src="store-assets/google-play/exports/en-US/screenshots/06-review.png" alt="Review the Budgeted gift pool, total, and starting odds" width="260"></td>
+  </tr>
+</table>
+
+Screens shown are captured from the current app source in a browser preview. Final Android captures are pending.
+
+## Host your next round
+
+1. Prepare the gifts you plan to hand out.
+2. Choose Random for repeated spins or Budgeted for a fixed pool.
+3. Set the amounts, review the pool, and let the wheel pick the next gift.
+4. Hand out the gift and continue to the next turn.
+
+Need a reminder? **How to play** is available from the wheel and Settings. Watch the [60-second screenshot tutorial](store-assets/google-play/video/tutorial-en.webm) for a walkthrough of both modes. It has written captions and no audio.
+
+## Questions or feedback?
+
+Use **Report a bug**, **Suggest a feature**, or **Contact support** in Settings. You can also email [brianyabutech@gmail.com](mailto:brianyabutech@gmail.com).
+
+Feedback opens an editable draft in your email or sharing app. Sending needs a configured app and may require internet. Gift history stays on the device; clearing app data or uninstalling can erase it.
+
+---
+
+[Marketing assets and usage](store-assets/google-play/ASSET-USAGE.md) · [Asset preview gallery](store-assets/google-play/preview.html) · [Development reference](docs/DEVELOPMENT.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)

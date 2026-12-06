@@ -1,0 +1,118 @@
+{
+  "en-US": [
+    {
+      "capture": "01-wheel.png",
+      "screen": "wheel",
+      "headline": "Pamasko, with a twist.",
+      "caption": "Set the gifts. Give it a spin.",
+      "alt": "Pamasko Wheel wheel screen, English."
+    },
+    {
+      "capture": "02-tour.png",
+      "screen": "tour",
+      "headline": "A quick tour. Then you spin.",
+      "caption": "How to play is always one tap away.",
+      "alt": "Pamasko Wheel tour screen, English."
+    },
+    {
+      "capture": "03-editor.png",
+      "screen": "editor",
+      "headline": "Your gifts. Your pick.",
+      "caption": "Edit the amounts before you start.",
+      "alt": "Pamasko Wheel editor screen, English."
+    },
+    {
+      "capture": "04-result.png",
+      "screen": "result",
+      "headline": "The surprise is ready.",
+      "caption": "See which gift the wheel picked.",
+      "alt": "Pamasko Wheel result screen, English."
+    },
+    {
+      "capture": "05-setup.png",
+      "screen": "setup",
+      "headline": "Plan the gifts first.",
+      "caption": "Set each amount and how many to give.",
+      "alt": "Pamasko Wheel setup screen, English."
+    },
+    {
+      "capture": "06-review.png",
+      "screen": "review",
+      "headline": "One last check.",
+      "caption": "Review the totals and starting odds.",
+      "alt": "Pamasko Wheel review screen, English."
+    },
+    {
+      "capture": "07-summary.png",
+      "screen": "summary",
+      "headline": "Every gift, accounted for.",
+      "caption": "See what was given and what is left.",
+      "alt": "Pamasko Wheel summary screen, English."
+    },
+    {
+      "capture": "08-settings.png",
+      "screen": "settings",
+      "headline": "Make yourself at home.",
+      "caption": "Choose your language, theme, and sound.",
+      "alt": "Pamasko Wheel settings screen, English."
+    }
+  ],
+  "fil-PH": [
+    {
+      "capture": "01-wheel.png",
+      "screen": "wheel",
+      "headline": "Pamasko, may twist.",
+      "caption": "Set ang gifts. Spin na.",
+      "alt": "Pamasko Wheel wheel screen, Filipino."
+    },
+    {
+      "capture": "02-tour.png",
+      "screen": "tour",
+      "headline": "Quick tour muna.",
+      "caption": "Isang tap lang ang How to play.",
+      "alt": "Pamasko Wheel tour screen, Filipino."
+    },
+    {
+      "capture": "03-editor.png",
+      "screen": "editor",
+      "headline": "Ikaw ang bahala sa gifts.",
+      "caption": "Edit ang amounts bago magsimula.",
+      "alt": "Pamasko Wheel editor screen, Filipino."
+    },
+    {
+      "capture": "04-result.png",
+      "screen": "result",
+      "headline": "Eto na ang pamasko.",
+      "caption": "Tingnan kung anong gift ang napili.",
+      "alt": "Pamasko Wheel result screen, Filipino."
+    },
+    {
+      "capture": "05-setup.png",
+      "screen": "setup",
+      "headline": "Badyet muna bago spin.",
+      "caption": "Set ang amounts at dami ng gifts.",
+      "alt": "Pamasko Wheel setup screen, Filipino."
+    },
+    {
+      "capture": "06-review.png",
+      "screen": "review",
+      "headline": "Check muna bago start.",
+      "caption": "Review ang totals at tsansa ng bawat gift.",
+      "alt": "Pamasko Wheel review screen, Filipino."
+    },
+    {
+      "capture": "07-summary.png",
+      "screen": "summary",
+      "headline": "May tala ang bawat regalo.",
+      "caption": "Kita ang naibigay at ang natira.",
+      "alt": "Pamasko Wheel summary screen, Filipino."
+    },
+    {
+      "capture": "08-settings.png",
+      "screen": "settings",
+      "headline": "Settings, ayon sa iyo.",
+      "caption": "Piliin ang wika, theme, at sound.",
+      "alt": "Pamasko Wheel settings screen, Filipino."
+    }
+  ]
+}

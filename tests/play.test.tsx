@@ -88,7 +88,7 @@ it('opens a restored result immediately and requires explicit acknowledgement', 
   expect(screen.getByText('Your pamasko!')).toBeOnTheScreen();
   expect(screen.getByText('₱100')).toBeOnTheScreen();
   expect(screen.queryByRole('button', { name: 'End session' })).toBeNull();
-  expect(screen.queryByRole('button', { name: 'Spin for my gift' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Spin for the next gift' })).toBeNull();
   expect(props.onReveal).not.toHaveBeenCalled();
   await fireEvent.press(button('Continue'));
   expect(props.onReveal).toHaveBeenCalledTimes(1);
@@ -118,7 +118,7 @@ it.each(['completion', 'reduce motion', 'fallback', 'background'])('reveals only
   const appStateSubscription = jest.spyOn(AppState, 'addEventListener').mockReturnValue({ remove: jest.fn() });
   try {
     await render(<Play {...props} session={ready} />);
-    await fireEvent.press(button('Spin for my gift'));
+    await fireEvent.press(button('Spin for the next gift'));
     expect(props.onSpin).toHaveBeenCalledTimes(1);
     expect(screen.queryByText('Spinning…')).toBeNull();
     await screen.rerender(<Play {...props} busy session={ready} />);

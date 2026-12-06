@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pamasko Wheel tutorial</title>
+<style>body{margin:0;background:#123d32;color:#fbf5e9;font:16px system-ui}canvas{display:block;width:100%;height:auto}button{margin:16px;padding:12px 24px;font:inherit}p{margin:16px}</style>
+<canvas id="stage" width="1920" height="1080" aria-label="Pamasko Wheel screenshot tutorial"></canvas>
+<button id="play">Play tutorial</button><p id="status">A captioned walkthrough using current app screenshots. No audio.</p>
+<script>
+const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d');
+let config,images,face;
+function lines(text,maxWidth){const words=text.split(' '),rows=[];let row='';for(const word of words){const next=(row+' '+word).trim();if(row&&ctx.measureText(next).width>maxWidth){rows.push(row);row=word;}else row=next;}if(row)rows.push(row);return rows;}
+function draw(index,progress){
+ const scene=config.scenes[index],im=images[index];ctx.fillStyle='#F4E9D4';ctx.fillRect(0,0,1920,1080);
+ ctx.fillStyle='#123D32';ctx.font='28px Pamasko';ctx.fillText('PAMASKO WHEEL  /  HOW TO PLAY',100,105);
+ ctx.font='58px Pamasko';let y=260;for(const line of lines(scene.title,1000)){ctx.fillText(line,100,y);y+=74;}
+ ctx.font='36px Pamasko';y+=35;for(const line of lines(scene.text,940)){ctx.fillText(line,100,y);y+=58;}
+ ctx.fillStyle='#4B6559';ctx.font='25px Pamasko';ctx.fillText('Screenshot walkthrough · Browser preview',100,955);
+ ctx.fillText(`${index+1} / ${config.scenes.length}`,100,1007);
+ const h=940,w=im.width*h/im.height,x=1370+(430-w)/2,y0=60;
+ ctx.fillStyle='#D6C8B2';ctx.fillRect(x-7,y0-7,w+14,h+14);ctx.drawImage(im,x,y0,w,h);
+ ctx.fillStyle='#E5B65E';ctx.fillRect(0,1068,1920*progress,12);
+}
+window.ready=(async()=>{config=await(await fetch('tutorial.json')).json();face=new FontFace('Pamasko','url(../design/fonts/PamaskoDisplay.ttf)');await face.load();document.fonts.add(face);images=await Promise.all(config.scenes.map(scene=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src='../source-captures/'+config.locale+'/'+scene.screen;})));draw(0,0);return config;})();
+window.run=async(record=false)=>{
+ await window.ready;document.getElementById('play').disabled=true;const total=config.scenes.reduce((sum,s)=>sum+s.seconds,0),chunks=[];
+ let recorder,finished;
+ if(record){const type=['video/webm;codecs=vp9','video/webm;codecs=vp8'].find(t=>MediaRecorder.isTypeSupported(t));if(!type)throw Error('WebM recording unavailable');recorder=new MediaRecorder(canvas.captureStream(config.fps),{mimeType:type,videoBitsPerSecond:2500000});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};finished=new Promise(resolve=>recorder.onstop=resolve);recorder.start(1000);}
+ const start=performance.now();await new Promise(resolve=>{function frame(now){const elapsed=Math.min(total,(now-start)/1000);let index=0,bound=config.scenes[0].seconds;while(index<config.scenes.length-1&&elapsed>=bound){index++;bound+=config.scenes[index].seconds;}draw(index,elapsed/total);if(elapsed<total)requestAnimationFrame(frame);else resolve();}requestAnimationFrame(frame);});
+ if(recorder){recorder.stop();await finished;const blob=new Blob(chunks,{type:recorder.mimeType});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pamasko-wheel-tutorial-en.webm';a.click();}
+ document.getElementById('play').disabled=false;document.getElementById('status').textContent='Tutorial complete.';
+};document.getElementById('play').onclick=()=>window.run(false);
+</script>
+</html>

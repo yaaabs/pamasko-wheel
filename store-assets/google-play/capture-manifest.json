@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "source_sha256": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea",
+  "fixture_changes": [
+    "Enable store provider on web in isolated copy",
+    "Use Expo SQLite web adapter",
+    "Single-page export and WASM Metro support"
+  ],
+  "captures": [
+    {
+      "path": "source-captures/en-US/01-wheel.png",
+      "sha256": "eb90cf143e295b9414e7ed0b84a701a0c2c64d2f584aed50abe951f1fc5939fa",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "en-US",
+      "theme": "light",
+      "screen": "wheel",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/en-US/02-tour.png",
+      "sha256": "05c35e18eb1e9a4c23abcea61345f8cfeaee7e2f500519c6f0da6d03342665a3",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "en-US",
+      "theme": "light",
+      "screen": "tour",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/en-US/03-editor.png",
+      "sha256": "862aa97c281e5663416eea986bfb01489d14bee8e516a189cbe1f63b10cb69e6",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "en-US",
+      "theme": "light",
+      "screen": "editor",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/en-US/04-result.png",
+      "sha256": "1283d1434145278cf58c136f6d74f0e993c8a64e26c70f8d0571e2fa77275c19",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "en-US",
+      "theme": "light",
+      "screen": "result",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/en-US/05-setup.png",
+      "sha256": "3bd191317035826aef14dae9e43652a8df5ebdd976cf8f23775beadfbfd1dbf8",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "en-US",
+      "theme": "light",
+      "screen": "setup",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/en-US/06-review.png",
+      "sha256": "8eef801e7111cf0935a9d5d22ebc13c323a958811be8f38072b8a6b85fefa577",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "en-US",
+      "theme": "light",
+      "screen": "review",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/en-US/07-summary.png",
+      "sha256": "e01d6b9ff0336df05ac8179ab93c7bfa745903f5f85824327f71847bd98119eb",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "en-US",
+      "theme": "light",
+      "screen": "summary",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/en-US/08-settings.png",
+      "sha256": "2996ad313c7840a183b75b56e52fea561048e2042fbd20d8eb04886a22e868f2",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "en-US",
+      "theme": "light",
+      "screen": "settings",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/fil-PH/01-wheel.png",
+      "sha256": "e635437f2576adaf994e3ac58d2751ac69678d626db8f6954a9f870642c7654b",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "fil-PH",
+      "theme": "light",
+      "screen": "wheel",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/fil-PH/02-tour.png",
+      "sha256": "bbf3000192aa677bcb333a11d71e365e879ea8714d8e2163c5d5752165e0a964",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "fil-PH",
+      "theme": "light",
+      "screen": "tour",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/fil-PH/03-editor.png",
+      "sha256": "85bd0fd641ea7b70e2b4d663aaa67a37b927d21b6b8346d8436ad62949f0163f",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "fil-PH",
+      "theme": "light",
+      "screen": "editor",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/fil-PH/04-result.png",
+      "sha256": "51d8d958ff56037dc8ef2bb29137454d3c3ef84e25fe9d5c21aa858b15d52dad",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "fil-PH",
+      "theme": "light",
+      "screen": "result",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/fil-PH/05-setup.png",
+      "sha256": "32398842e85b5e6e2d49afceb2a733c0a2f3dc83882ff497171de4f93420e74b",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "fil-PH",
+      "theme": "light",
+      "screen": "setup",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/fil-PH/06-review.png",
+      "sha256": "0ddb1dc1fb17fe034fc2ff46564b5d9dea4ad67298ccc8cae3636896ec460562",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "fil-PH",
+      "theme": "light",
+      "screen": "review",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/fil-PH/07-summary.png",
+      "sha256": "c6c6cc8b3f7d25fe796dd04ee6d69751fa95790ae38e061d8c93671b9f6edfbb",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "fil-PH",
+      "theme": "light",
+      "screen": "summary",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    },
+    {
+      "path": "source-captures/fil-PH/08-settings.png",
+      "sha256": "e778452fc00d97ad62205b62f462f4c09bf02fd3986c8a397142d040ca5b43dc",
+      "capture_type": "current-source-browser-sqlite-fixture",
+      "app_version": "1.0.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "device_scale_factor": 3,
+      "locale": "fil-PH",
+      "theme": "light",
+      "screen": "settings",
+      "approved_for_publication": false,
+      "recapture_required": true,
+      "source_fingerprint": "e6b91f6927b5a886a0be63129cd42ee17f6c9bec273dfc38c5ede48a554b6fea"
+    }
+  ]
+}

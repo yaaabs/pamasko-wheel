@@ -1,0 +1,13 @@
+{
+  "file": "tutorial-en.webm",
+  "format": "WebM",
+  "width": 1920,
+  "height": 1080,
+  "duration_seconds": 60,
+  "audio": false,
+  "bytes": 2697636,
+  "sha256": "d86db7f5d4409defdc9436647811d3d8e7e387354d491d92cd8760392bbcd442",
+  "verification": "Chrome decoded video metadata and sought to 2, 28, and 57 seconds; sampled frames reviewed",
+  "footage": "current-source browser screenshots",
+  "native_device_recording": false
+}

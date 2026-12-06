@@ -116,7 +116,7 @@ export default function Play({ session, busy, restored, onSpin, onReveal, onNext
   if (session.phase === 'turn-complete') {
     return (
       <Page>
-        <Title>{t('Pass the phone')}</Title>
+        <Title>{t('Host the next turn')}</Title>
         <View style={styles.panel}>
           <AppIcon name="next" color={colors.gold} size={28} />
           <Text style={styles.light}>{t('Next up')}</Text>
@@ -146,7 +146,7 @@ export default function Play({ session, busy, restored, onSpin, onReveal, onNext
           })}</Text>}
           controls={
             <View style={styles.controls} accessibilityLiveRegion="polite">
-              <Action tone="gold" ref={focusAction} label={spinning ? t('Spinning…') : busy && !pending ? t('Saving…') : t('Spin for my gift')}
+              <Action tone="gold" ref={focusAction} label={spinning ? t('Spinning…') : busy && !pending ? t('Saving…') : t('Spin for the next gift')}
                 onPress={onSpin} disabled={busy || !!pending} accessibilityState={{ busy: spinning || (busy && !pending) }} />
             </View>
           }
@@ -176,7 +176,7 @@ export default function Play({ session, busy, restored, onSpin, onReveal, onNext
         />}
       />
       {showResult && (
-        <PrizeDialog amountCentavos={pending.amountCentavos} busy={busy} primaryLabel={t('Got my result')}
+        <PrizeDialog amountCentavos={pending.amountCentavos} busy={busy} primaryLabel={t('Continue')}
           onPrimary={onReveal} onBack={onBack} celebrate={celebrate} newResult={newResult} />
       )}
     </>

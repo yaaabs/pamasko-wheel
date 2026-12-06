@@ -113,6 +113,7 @@ Desktop.ini
 /AGENTS.md
 /docs/*
 !/docs/ARCHITECTURE.md
+!/docs/DEVELOPMENT.md
 /markdown-files-from-chatgpt/
 /notes.local/
 /*.local.md
@@ -123,3 +124,15 @@ Desktop.ini
 /assets/images/android-icon-monochrome.png
 /assets/sounds/prize-chime.wav
 /assets/sounds/wheel-start.wav
+
+# Private release strategy, compliance drafts, QA records, and correspondence
+/docs/PRE-RELEASE-PLAN.md
+/docs/PRD.md
+/docs/TESTING.md
+/docs/store-release/
+
+# Marketing working renders and recordings; selected delivery assets stay versioned
+/store-assets/google-play/video/renders/
+/store-assets/google-play/video/recordings/
+__pycache__/
+*.pyc

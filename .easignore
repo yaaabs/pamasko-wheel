@@ -130,6 +130,11 @@ Desktop.ini
 /.claude/
 /.agents/
 /docs/
+/store-assets/
+/store-assets/google-play/video/renders/
+/store-assets/google-play/video/recordings/
+__pycache__/
+*.pyc
 /tests/
 /.maestro/
 /README.md

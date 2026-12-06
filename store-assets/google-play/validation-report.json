@@ -1,0 +1,113 @@
+{
+  "status": "PASS_FORMAT_CHECKS_ONLY",
+  "publication_ready": false,
+  "errors": [],
+  "files": [
+    {
+      "path": "exports/en-US/app-icon.png",
+      "bytes": 93110,
+      "sha256": "f9af30d1213f2d554c6b510d7d6beafb8437510116ed4ace50efff087be4bbd5"
+    },
+    {
+      "path": "exports/en-US/feature-graphic.jpg",
+      "bytes": 176259,
+      "sha256": "29922a73fd03a52dd06ad73b110986619703b2e0df5cdc9fdd47e18bf026f5fd"
+    },
+    {
+      "path": "exports/en-US/screenshots/01-wheel.png",
+      "bytes": 162701,
+      "sha256": "50bb3ab995f33ae4c3848720e69645baaa8034ba03513a6f4c4d73f43f9d232c"
+    },
+    {
+      "path": "exports/en-US/screenshots/02-tour.png",
+      "bytes": 153045,
+      "sha256": "0eaee12485b2e292d4fe6a4d2c63053885bfc85447ff690af81f6d8c61c4b3dd"
+    },
+    {
+      "path": "exports/en-US/screenshots/03-editor.png",
+      "bytes": 190506,
+      "sha256": "54c6dc6ee4993dbf8bf562df9576bd3f7c5c7f6969b5e73ce0c79071cf545601"
+    },
+    {
+      "path": "exports/en-US/screenshots/04-result.png",
+      "bytes": 125477,
+      "sha256": "6ea86a48c10a145e9f6399106d8691d9ebc7a852a4d47ae2f01008ce6ff0ba4c"
+    },
+    {
+      "path": "exports/en-US/screenshots/05-setup.png",
+      "bytes": 177158,
+      "sha256": "b77e33a54bfef467f75733a6c1aacb66c0c911a72c96eb7ed102ed1fbee610ea"
+    },
+    {
+      "path": "exports/en-US/screenshots/06-review.png",
+      "bytes": 174803,
+      "sha256": "7ebcc736300d9024bbb4e7b6875243626ec3a647cbfa56898eddab61ab95d958"
+    },
+    {
+      "path": "exports/en-US/screenshots/07-summary.png",
+      "bytes": 138425,
+      "sha256": "4ecbc60f2d0430eb7c573fc9b5c622ec8e9a2551cb42514e711af5cf46bc7d74"
+    },
+    {
+      "path": "exports/en-US/screenshots/08-settings.png",
+      "bytes": 136496,
+      "sha256": "6b4cee68b9313f5b10508e3ac09076e253a0cdee8db924b71d5e698d2ea062bc"
+    },
+    {
+      "path": "exports/fil-PH/app-icon.png",
+      "bytes": 93110,
+      "sha256": "f9af30d1213f2d554c6b510d7d6beafb8437510116ed4ace50efff087be4bbd5"
+    },
+    {
+      "path": "exports/fil-PH/feature-graphic.jpg",
+      "bytes": 173613,
+      "sha256": "7415b1668a1161f207f2e8e05729cea720768f0e13bb3546500b3d9a4fb1f76e"
+    },
+    {
+      "path": "exports/fil-PH/screenshots/01-wheel.png",
+      "bytes": 163736,
+      "sha256": "df23f694ab3cca560d4a4011fcc92de306124103eb4f1a5f105e2aefe3be1ce9"
+    },
+    {
+      "path": "exports/fil-PH/screenshots/02-tour.png",
+      "bytes": 159466,
+      "sha256": "12cf38f51e1e22c9e40843e9c33a93f880f755493d94a1fba0ac9f59f8294cda"
+    },
+    {
+      "path": "exports/fil-PH/screenshots/03-editor.png",
+      "bytes": 198802,
+      "sha256": "f6e3dc64fcdb3936510e26ac2471e1cce2187f198a06e7b7ec3057a635aaadb5"
+    },
+    {
+      "path": "exports/fil-PH/screenshots/04-result.png",
+      "bytes": 129193,
+      "sha256": "90cf9969061a689662f091731aaa5941d23945b3cd67f704162a80f48927b115"
+    },
+    {
+      "path": "exports/fil-PH/screenshots/05-setup.png",
+      "bytes": 196465,
+      "sha256": "c08e66c7fe2e5ba1e2a7c447430f20c8eabd219aac63d8fad424110fe129eae0"
+    },
+    {
+      "path": "exports/fil-PH/screenshots/06-review.png",
+      "bytes": 211071,
+      "sha256": "e140cb10af56f9b1651450d535cffa9edd92c7eb62e3fa3d5c64d291feebab9b"
+    },
+    {
+      "path": "exports/fil-PH/screenshots/07-summary.png",
+      "bytes": 157264,
+      "sha256": "c3d1e6d96ad5f43e3f28dc330ce2e12f68bacef50660a8acd918238c76410586"
+    },
+    {
+      "path": "exports/fil-PH/screenshots/08-settings.png",
+      "bytes": 142130,
+      "sha256": "318360d5eaeb006618e1d189d09b42bb77be7354ac4dd66052583df19dcca0cf"
+    }
+  ],
+  "remaining": [
+    "Native Android recapture and review",
+    "Human Filipino copy review",
+    "Play eligibility determination",
+    "Native video recording"
+  ]
+}

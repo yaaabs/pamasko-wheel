@@ -3,7 +3,8 @@ import { fullTurns, gifts, spins, translate } from '../src/ui/strings';
 it('applies English display overrides and interpolates values through the existing keys', () => {
   const t = translate('en');
 
-  expect(t('Got my result')).toBe('Continue');
+  expect(t('Continue')).toBe('Continue');
+  expect(t('Spin for the next gift')).toBe('Spin for the next gift');
   expect(t('Session gift count must be an integer between 1 and {max}.', { max: 1000 })).toBe('Enter a total of 1 to 1000 gifts.');
   expect(t('Your pamasko! {amount}', { amount: '₱100' })).toBe('Your pamasko! ₱100');
 });
@@ -13,6 +14,8 @@ it('keeps the amount in Filipino reveal and wheel eligibility actions', () => {
   const values = { amount: '₱1,000' };
 
   expect(t('Your pamasko! {amount}', values)).toBe('Ang pamasko mo! ₱1,000');
+  expect(t('Continue')).toBe('Magpatuloy');
+  expect(t('Spin for the next gift')).toBe('Paikutin para sa susunod na regalo');
   expect(t('Keep on wheel')).toBe('Isama pa rin sa wheel');
   expect(t('Remove prize of {amount} from wheel', values)).toBe('Alisin ang premyong ₱1,000 sa wheel');
 });

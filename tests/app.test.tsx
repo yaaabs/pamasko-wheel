@@ -91,7 +91,7 @@ it('recovers a Random result after losing the response and supports repeat spins
   await press('Undo removal of ₱300');
   expect((await store.getRandomWheel()).entries).toEqual(entriesBeforeRemoval);
   expect(entropy).toHaveBeenCalledTimes(2);
-  expect(screen.queryByText('Pass the phone')).toBeNull();
+  expect(screen.queryByText('Host the next turn')).toBeNull();
 });
 
 it('shows a committed Random prize quietly after a background trip during its save', async () => {
@@ -157,7 +157,7 @@ it('can resume a Budgeted wheel even when Random state is unreadable', async () 
   await renderRouter(routes, { initialUrl: '/' });
   await press('Budgeted mode');
   await press('Resume session');
-  expect(await screen.findByRole('button', { name: english('Got my result') })).toBeOnTheScreen();
+  expect(await screen.findByRole('button', { name: english('Continue') })).toBeOnTheScreen();
 });
 
 it('falls back to Setup when Modes cannot read the active Budgeted session', async () => {
@@ -211,12 +211,12 @@ it('sets up a wheel, reconciles a lost spin response and opens its saved summary
   await press('Budgeted mode');
   await press('Review gift pool');
   await press('Start session');
-  const spin = await screen.findByRole('button', { name: 'Spin for my gift' });
+  const spin = await screen.findByRole('button', { name: 'Spin for the next gift' });
   db.commitFailure = 'after';
   await fireEvent.press(spin);
   await press(english('Reload saved state'));
   expect(await screen.findByText('Your pamasko!')).toBeOnTheScreen();
-  await press(english('Got my result'));
+  await press(english('Continue'));
   await press('Start turn 2');
   await press('End session');
   await press('End session now');
@@ -252,14 +252,14 @@ it('keeps a Budgeted gift pending on Android Back and finishes after explicit ac
   await press(english('Resume session'));
   expect(await screen.findByText('₱50')).toBeOnTheScreen();
   expect(reveal).not.toHaveBeenCalled();
-  await press(english('Got my result'));
+  await press(english('Continue'));
   expect(await screen.findByText('Session complete')).toBeOnTheScreen();
   expect(await screen.findByText('0 gifts left · ₱0')).toBeOnTheScreen();
   expect(commit).not.toHaveBeenCalled();
   expect(reveal).toHaveBeenCalledTimes(1);
 });
 
-it.each([['playing', 'Spin for my gift'], ['handoff', 'Start turn 2']])(
+it.each([['playing', 'Spin for the next gift'], ['handoff', 'Start turn 2']])(
   'cancels the Budgeted end confirmation with Back during %s', async (phase, action) => {
     const store = await createSessionStore(new NodeSessionDatabase(':memory:'), { nextUint32: () => 0, now: () => 100 });
     await store.createSession({ id: 'saved', gifts: [{ amountCentavos: 5000, quantity: 2 }] });
@@ -289,7 +289,7 @@ it('handles Android system Back from a directly linked Budgeted confirmation', a
   await store.createSession({ id: 'saved', gifts: [{ amountCentavos: 5000, quantity: 2 }] });
   jest.mocked(openSessionStore).mockResolvedValue(store);
   await renderRouter(routes, { initialUrl: '/session?id=saved' });
-  await screen.findByRole('button', { name: 'Spin for my gift' });
+  await screen.findByRole('button', { name: 'Spin for the next gift' });
   expect(router.canGoBack()).toBe(false);
 
   const android = jest.replaceProperty(Platform, 'OS', 'android');
@@ -300,7 +300,7 @@ it('handles Android system Back from a directly linked Budgeted confirmation', a
     const listener = back.mock.lastCall?.[1];
     expect(listener).toBeDefined();
     await act(async () => { expect(listener?.({ type: 'hardwareBackPress', timeStamp: 0 })).toBe(true); });
-    expect(screen.getByRole('button', { name: 'Spin for my gift' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Spin for the next gift' })).toBeEnabled();
     expect(screen.queryByRole('header', { name: 'End this session?' })).toBeNull();
     expect(remove).toHaveBeenCalledTimes(1);
     expect((await store.getActiveSession())?.id).toBe('saved');
@@ -328,7 +328,7 @@ it('preserves the reviewed setup when the session write rolls back', async () =>
   expect(screen.getByText('7 in 19')).toBeOnTheScreen();
   expect(await store.getActiveSession()).toBeNull();
   await press('Start session');
-  expect(await screen.findByRole('button', { name: 'Spin for my gift' })).toBeOnTheScreen();
+  expect(await screen.findByRole('button', { name: 'Spin for the next gift' })).toBeOnTheScreen();
   expect((await store.getActiveSession())?.remainingGiftCount).toBe(19);
 });
 
@@ -358,9 +358,9 @@ it('offers explicit resume when a failed Start already saved a different draft',
   await press('Review gift pool');
   await press('Start session');
   expect(await screen.findByText(english('You have a gift wheel in progress.'))).toBeOnTheScreen();
-  expect(screen.queryByRole('button', { name: 'Spin for my gift' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Spin for the next gift' })).toBeNull();
   await press('Resume session');
-  expect(await screen.findByRole('button', { name: 'Spin for my gift' })).toBeOnTheScreen();
+  expect(await screen.findByRole('button', { name: 'Spin for the next gift' })).toBeOnTheScreen();
   expect((await store.getActiveSession())?.remainingGiftCount).toBe(20);
 });
 

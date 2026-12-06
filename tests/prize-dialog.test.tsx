@@ -53,7 +53,7 @@ it('requires explicit Budgeted acknowledgment and preserves the result on Back',
   const acknowledge = jest.fn();
   const back = jest.fn();
   await render(<PrizeDialog amountCentavos={30000} busy={false} celebrate={false}
-    primaryLabel="Got my result" onPrimary={acknowledge} onBack={back} />);
+    primaryLabel="Continue" onPrimary={acknowledge} onBack={back} />);
   expect(screen.queryByTestId('prize-scrim', { includeHiddenElements: true })).toBeNull();
   await fireEvent(screen.getByTestId('prize-dialog'), 'requestClose');
   expect(back).toHaveBeenCalledTimes(1);

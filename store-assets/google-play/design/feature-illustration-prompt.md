@@ -1,0 +1,5 @@
+# Feature illustration source
+
+Generated with the built-in image tool on 2026-12-06. The original raster is `feature-illustration-source.png`; localized final graphics are composed from this illustration and text by `tools/render_store_assets.py`.
+
+Prompt: “Create an original landscape illustration to use as the decorative background for a Google Play feature graphic for a Filipino Christmas gift-wheel app. Flat editorial paper-cut illustration with subtle screen-printed grain, polished and warm, not childish. Deep pine-green field (#184638), a large elegant prize wheel on the right with alternating restrained forest green, dusty red (#9C3D45), warm gold (#E8C77F), and cream (#F4E9D3) wedges, simple gold pointer, a few small Filipino red gift envelopes (sobre) and a small parol star lantern accent, sparse gold confetti. Keep the left 42% mostly uncluttered dark green so text can be overlaid later. Strong contrast, refined holiday identity, no letters, no numbers, no logos, no app UI, no people, no currency symbols, no references to existing franchises. Wide horizontal composition; keep wheel and ornaments within central crop safe area.”

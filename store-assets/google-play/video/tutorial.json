@@ -1,0 +1,18 @@
+{
+  "title": "How to use Pamasko Wheel",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "locale": "en-US",
+  "footage": "Current-source browser screenshots; no simulated interaction or native recording",
+  "scenes": [
+    {"screen":"01-wheel.png","seconds":6,"title":"Start with your gifts","text":"The host operates the phone and hands out the gifts in person."},
+    {"screen":"03-editor.png","seconds":8,"title":"1. Edit the Random wheel","text":"Tap Edit prizes. Add or change amounts before you spin."},
+    {"screen":"04-result.png","seconds":8,"title":"2. Spin and read the result","text":"Tap Spin. Keep the amount on the wheel, or remove it for the next round."},
+    {"screen":"05-setup.png","seconds":9,"title":"3. Set up a fixed gift pool","text":"For Budgeted, open Modes. Enter amounts, quantities, and spins per participant."},
+    {"screen":"06-review.png","seconds":8,"title":"4. Review before starting","text":"Check the total, full turns, and starting odds. Then tap Start session."},
+    {"screen":"07-summary.png","seconds":8,"title":"5. Check what remains","text":"Continue each turn as the host. The session summary shows gifts awarded and left over."},
+    {"screen":"02-tour.png","seconds":7,"title":"Need a reminder?","text":"Tap How to play below the wheel for a quick tour."},
+    {"screen":"08-settings.png","seconds":6,"title":"Choose your settings","text":"Change language, appearance, sound, and vibration. Core play works offline."}
+  ]
+}
