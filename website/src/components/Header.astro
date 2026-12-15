@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/mark.png';
+import { release } from '../config/release';
+import Icon from './Icon.astro';
+import DownloadActions from './DownloadActions.astro';
+
+const links = [
+  ['Features', 'features'], ['How to play', 'play'], ['Install guide', 'install'], ['FAQ', 'faq'],
+];
+---
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap flex items-center justify-between gap-2">
+    <a href="/" class="brand flex items-center gap-2">
+      <Image src={mark} width={38} densities={[1, 2]} alt="" loading="eager" />
+      {release.name}
+    </a>
+    <nav class="hidden gap-8 lg:flex" aria-label="Main">
+      {links.map(([label, id]) => <a href={`/#${id}`}>{label}</a>)}
+    </nav>
+    <div class="flex items-center gap-2">
+      <DownloadActions compact />
+      <details class="lg:hidden">
+        <summary aria-label="Navigation menu"><Icon name="menu" /></summary>
+        <nav aria-label="Mobile">
+          {links.map(([label, id]) => <a href={`/#${id}`}>{label}</a>)}
+          <a href="/privacy/">Privacy</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector('header details');
+  if (menu instanceof HTMLDetailsElement) {
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Element && !menu.querySelector('summary')?.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (menu.open && event.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+  }
+</script>
+<style>
+  .skip { position: fixed; left: 1rem; top: -8rem; background: white; color: var(--color-pine); padding: 1rem; z-index: 30; }
+  .skip:focus { top: .5rem }
+  header { position: sticky; top: 0; background: var(--color-pine); color: var(--color-cream); z-index: 20; border-bottom: 1px solid #ffffff26; }
+  header > div { min-height: 5rem; }
+  .brand { font: 700 1.35rem var(--font-display); letter-spacing: -.04em; }
+  nav a { display: flex; align-items:center; min-height: 44px; font-size: .96rem; font-weight: 600; }
+  nav a:hover { color: var(--color-gold); }
+  summary { display:grid; place-items:center; width:44px; height:44px; cursor:pointer; }
+  details nav {
+    position:absolute;
+    inset:100% 0 auto;
+    max-height:calc(100dvh - 100% - 1px);
+    overflow-y:auto;
+    padding: .5rem 6% 1rem;
+    background:var(--color-pine);
+    box-shadow: 0 12px 18px #0002;
+  }
+  @media (max-width: 40rem) {
+    .brand { font-size: clamp(.93rem,4.3vw,1.2rem); gap: .3rem; }
+    .brand img { width: 27px; }
+    header > div { min-height: 4.25rem; }
+  }
+  @media (max-width: 23rem) {
+    .brand { max-width: 6.25rem; line-height: 1; }
+    header > div { width: calc(100% - 1.25rem); }
+  }
+</style>

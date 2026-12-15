@@ -1,0 +1,46 @@
+---
+import Icon from '../Icon.astro';
+import DownloadActions from '../DownloadActions.astro';
+import { release } from '../../config/release';
+
+const steps = [
+  ['download', 'Download on your Android phone', 'Use Download APK on this page. The file comes from the Pamasko Wheel release on GitHub.'],
+  ['folder', 'Open the file', `Tap ${release.filename} in your browser’s downloads or the Downloads folder in Files.`],
+  ['settings', 'Review the installation prompt', 'If prompted, tap Settings. Only if you trust the file, turn on “Allow from this source” for the browser or file manager that opened it.'],
+  ['check', 'Install and open', 'Return to the installer, tap Install, then Open. Keep Google Play Protect on. If Android flags a security problem, stop and contact support.'],
+  ['shield', 'Restore the permission', 'If you changed the setting, search Settings for “Install unknown apps”. Select the same browser or file manager and switch off “Allow from this source”.'],
+] as const;
+---
+<section id="install" class="bg-[#fff0d4]">
+  <div class="wrap block-space grid items-start gap-10 lg:grid-cols-[40%_1fr] lg:gap-20">
+    <div>
+      <p class="eyebrow">Android installation guide</p>
+      <h2>How to install the APK</h2>
+      <p class="my-6">An APK is an Android app installer. Installing outside Google Play carries risks. Check the source before opening the file.</p>
+      <DownloadActions />
+      <details class="mt-5">
+        <summary class="link flex min-h-11 items-center font-semibold">Check the download details</summary>
+        <p>Compare your file’s SHA-256 checksum with the one published on <a class="link" href={release.notes}>GitHub</a>. If they differ, delete the file.</p>
+        <code class="mt-3 block break-all text-sm">{release.sha256}</code>
+      </details>
+    </div>
+    <ol>
+      {steps.map(([icon, title, text], i) => (
+        <li class="flex gap-4">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-cream text-forest"><Icon name={icon} /></span>
+          <div><h3>{i+1}. {title}</h3><p class="mt-2">{text}</p></div>
+        </li>
+      ))}
+      <li class="text-sm">Settings vary by device. Some managed phones block APKs. <a class="link" href="https://support.google.com/android/answer/9457058">Read Android’s installation guidance</a>.</li>
+    </ol>
+  </div>
+</section>
+<style>
+  li + li { margin-top: 1.8rem; }
+  h3 { font-size: 1.35rem; padding-top: .4rem; }
+  #install :global(.button) { background: var(--color-pine); color: var(--color-cream); }
+  #install :global(.button:hover) { background: #185740; }
+  #install :global(.button:focus-visible) { outline-color: var(--color-pine); }
+  #install :global(.metadata) { color: var(--color-forest); }
+  @media(max-width: 40rem) { #install :global(.metadata) { text-align: center; } }
+</style>

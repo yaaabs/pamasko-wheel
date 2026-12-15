@@ -8,7 +8,7 @@ Set the gifts. Give it a spin.
 
 Pamasko Wheel helps you run a Christmas gift session from your phone. Set the cash-gift amounts, spin for each participant, and keep a record of the gifts you hand out.
 
-**Google Play release planned.** The app is in preview testing and is not available on Google Play yet. A launch date has not been announced.
+**Android beta available.** [Download the APK and review the installation instructions](https://github.com/yaaabs/pamasko-wheel/releases/tag/v1.0.0-beta.1). Google Play is planned with no confirmed date.
 
 ## Two ways to play
 
@@ -55,4 +55,4 @@ Feedback opens an editable draft in your email or sharing app. Sending needs a c
 
 ---
 
-[Marketing assets and usage](store-assets/google-play/ASSET-USAGE.md) · [Asset preview gallery](store-assets/google-play/preview.html) · [Development reference](docs/DEVELOPMENT.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+[Marketing website](website/README.md) · [Marketing assets and usage](store-assets/google-play/ASSET-USAGE.md) · [Asset preview gallery](store-assets/google-play/preview.html) · [Development reference](docs/DEVELOPMENT.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
