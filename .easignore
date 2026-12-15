@@ -125,6 +125,7 @@ Desktop.ini
 /assets/sounds/wheel-start.wav
 
 # Development-only files do not belong in cloud build uploads
+/website/
 /.git/
 /.github/
 /.claude/

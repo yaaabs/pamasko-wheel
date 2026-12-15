@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import setup from '../../assets/screenshots/setup.png';
+import wheel from '../../assets/screenshots/wheel.png';
+import result from '../../assets/screenshots/result.png';
+const steps = [
+  { title: 'Set your gifts', text: 'Choose the peso amounts you want to give. Set a quantity for each if you have a fixed budget.', src: setup, alt: 'Gift setup with amounts and quantities' },
+  { title: 'Give it a spin', text: 'Gather everyone around your phone. Tap Spin once for each person’s turn.', src: wheel, alt: 'The wheel ready to spin' },
+  { title: 'Reveal the gift', text: 'Read the result together, then hand over the gift in person. The app keeps a record for you.', src: result, alt: 'A ₱50 gift result' },
+];
+---
+<section id="play" class="wrap block-space text-center">
+  <p class="eyebrow">How to play</p>
+  <h2>From the first spin to the last gift.</h2>
+  <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
+    {steps.map(({ title, text, src, alt }, i) => (
+      <li>
+        <div class="preview"><Image src={src} alt={alt} widths={[230,360,460]} sizes="230px" /></div>
+        <h3 class="mt-6">{i+1}. {title}</h3>
+        <p class="mx-auto mt-3 max-w-xs text-muted">{text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .preview { background: #f6e6c7; border-radius: 1.25rem; height: 17rem; display: flex; justify-content: center; overflow: hidden; }
+  li:nth-child(2) .preview { background: #dceadb; }
+  li:last-child .preview { background:#f6d8d2; }
+  .preview img { width: min(84%, 14.5rem); height: auto; align-self: flex-start; margin-top: 2rem; border-radius: 1.75rem; border: 5px solid #222a24; box-shadow: 0 8px 24px #32180022; }
+  li:last-child img { align-self: center; margin-top: 0; }
+</style>

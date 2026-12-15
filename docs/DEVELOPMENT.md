@@ -2,7 +2,19 @@
 
 Internal setup and testing reference. For the product overview, see [Pamasko Wheel](../README.md).
 
-## Local development
+## Choosing a project
+
+Run mobile commands at the repository root. `npm run web` starts the Expo browser preview.
+The [marketing website](../website/README.md) has its own npm installation and static build.
+Use Node 22.23.4 or newer in the Node 22 series to work on both.
+
+```sh
+npm --prefix website ci
+npm --prefix website run dev
+npm --prefix website run verify
+```
+
+## Mobile development
 
 Use Node 22.13 or later in the Node 22 series and npm. Install an Expo Go version compatible with SDK 58 on your Android device.
 

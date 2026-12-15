@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { release } from '../config/release';
+---
+<BaseLayout title="Privacy | Pamasko Wheel" description="How Pamasko Wheel stores gift history, handles feedback and works offline.">
+  <article class="wrap block-space">
+    <p class="eyebrow">Android beta</p>
+    <h1 class="text-5xl">Privacy at Pamasko Wheel</h1>
+    <h2>Playing on your phone</h2>
+    <p>You can play without registering. The app stores your gift amounts, session results and settings locally on your device. It doesn’t send your gift history to us. There are no in-app ads or analytics events. The host provides gifts in person.</p>
+    <h2>Keeping or deleting history</h2>
+    <p>Your records stay on the device across sessions. There is no account or cloud sync to restore them. Clearing the app’s storage in Android settings or uninstalling can permanently erase your data.</p>
+    <h2>When you contact us</h2>
+    <p>The feedback screen prepares a draft with your message, app version and platform. You decide whether to send it through email or another app. That service handles the message under its own privacy practices. If you email support, we receive your email address and the information you include to help answer your request.</p>
+    <h2>Website and downloads</h2>
+    <p>This site uses no analytics or advertising trackers. The web host processes requests to serve these pages. Downloads are served by GitHub, which processes requests under its <a class="link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
+    <h2>Questions or requests</h2>
+    <p>Email <a class="link" href={`mailto:${release.support}`}>{release.support}</a> about privacy or a message you sent. Please leave private gift details out of your email.</p>
+    <a class="link mt-10 inline-block font-semibold" href="/">Back to Pamasko Wheel</a>
+  </article>
+</BaseLayout>
+<style>
+  article { max-width: 44rem; }
+  h2 { font-size: 1.6rem; margin: 2rem 0 .7rem; }
+</style>

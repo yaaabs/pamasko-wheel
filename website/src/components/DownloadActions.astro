@@ -1,0 +1,13 @@
+---
+import { release } from '../config/release';
+import Icon from './Icon.astro';
+interface Props { compact?: boolean; guide?: boolean }
+const { compact = false, guide = false } = Astro.props;
+---
+<div class:list={['downloads', { compact }]}>
+  <div class="flex flex-wrap items-center gap-3">
+    <a class="button" href={release.url}><Icon name="download" />Download APK</a>
+    {guide && <a class="button secondary" href="#install">How to install <Icon name="arrow" /></a>}
+  </div>
+  {!compact && <p class="metadata">{release.status} · {release.version} · {Math.round(release.bytes / 1024 ** 2)} MiB</p>}
+</div>

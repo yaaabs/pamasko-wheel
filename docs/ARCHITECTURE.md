@@ -1,5 +1,11 @@
 # Architecture
 
+## Project boundaries
+
+The root Expo project and the [static Astro site](../website/README.md) have independent npm manifests, locks and CI jobs. Neither imports from the other. Metro, mobile TypeScript, ESLint and EAS exclude `website/`. Jest discovers tests only under the mobile source and test roots.
+
+Keep original marketing artwork in `store-assets/`. Copy optimized public exports into the website so its build needs only the website directory. The Remotion project template and video workspace remain separate.
+
 ## Existing foundation
 
 Expo SDK 58, React Native, TypeScript in strict mode, Expo Router, npm lockfile.
