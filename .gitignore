@@ -138,3 +138,5 @@ Desktop.ini
 /store-assets/google-play/video/recordings/
 __pycache__/
 *.pyc
+
+.vercel
