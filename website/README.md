@@ -26,6 +26,12 @@ The homepage and privacy page share `src/layouts/BaseLayout.astro`. Import scree
 3. Run `npm run verify` and `npm run preview`. Check the download links, guide, tutorial and privacy page at mobile and desktop widths. Update the repository README release link.
 4. When Google Play publishes the listing, update the status, FAQ and download actions together using the official linked badge.
 
+## Website performance before release
+
+Run [PageSpeed Insights](https://pagespeed.web.dev/) on the deployed production homepage for both mobile and desktop before each website release. Record the tested URL, revision, date, performance score, LCP, CLS, and available INP with the release evidence. Identify lab and field measurements separately; field data may be unavailable when traffic is insufficient.
+
+The mobile lab targets are a Lighthouse performance score of at least 90, LCP at most 2.5 seconds, and CLS at most 0.1. When field data is available, target INP at most 200 ms. Compare changes under consistent conditions, repeat noisy lab results, and investigate regressions before release. Check the homepage and privacy social previews and confirm `SITE_URL` produces absolute canonical and image URLs on the deployed build.
+
 ## Future Vercel setup
 
 Use the existing repository with `main` as the production branch. Choose the Astro preset, root directory `website`, install command `npm ci`, build command `npm run build` and output directory `dist`. Include development dependencies during installation. No deployment is configured here.

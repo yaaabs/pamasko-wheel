@@ -1,5 +1,13 @@
 # Pamasko Wheel landing page
 
+## PW-WEB-06 · Social preview and hero snowfall
+
+The share artwork is 1200 × 630 and includes an Android download call to action. The shared layout supplies the site name and image dimensions, while keeping page-specific descriptions and canonical URLs. The homepage hero uses a decorative React snowfall island that unmounts for reduced motion, a hidden page, or an offscreen hero.
+
+Local Chrome mobile Lighthouse 13.8.0 on December 16, 2026: the previous `refined.json` sample scored 100, LCP 1.59 s, CLS 0.004, TBT 0 ms and transfer 213,320 bytes; `snowfall.json` scored 99, LCP 2.03 s, CLS 0.004, TBT 0 ms and transfer 291,158 bytes. These are single lab samples, not field data. The extra React runtime increases transfer by approximately 78 KB. Run the documented PageSpeed checks on the deployed revision before release.
+
+`npm run verify` passed. Chrome checks at 390px and 1440px passed for the social image URL and site name, canvas display, reduced motion, offscreen and hidden-page shutdown, and a JavaScript-disabled hero. Production social previews, PageSpeed, Safari, assistive technology, and device performance remain unverified. The independent review requested a static snow fallback; the approved behavior instead leaves the hero usable without the decorative effect.
+
 ## PW-WEB-05 · Gameplay and APK refinement
 
 The envelope introduces the gift, the dial shows one turn, the two modes explain how to manage the gifts and the tutorial shows a complete round. The installation guide and FAQ answer the remaining download questions. The closing panel reuses the envelope seal.
@@ -44,6 +52,7 @@ In ignored dist/pw-redesign compare after1440hero.png and after390hero.png from 
 Local Lighthouse mobile scored 100 for performance, accessibility, best practices and SEO. LCP was 1.51s and CLS 0.004 in this sample. Chrome axe reported zero initial violations. Chrome and Firefox passed the interaction script. Follow-up review checked keyboard focus, download handoff and short landscape navigation. See the pre-release plan for outstanding manual checks.
 
 ## Historical PW-WEB-03 specification and baseline
+
 The existing hero gives most of its space to a mostly empty phone screen. Three cropped setup previews separate actions from their context. Installation guidance is easy to skim past. Keep the existing Astro routes, release configuration and native controls.
 
 1. Lead with the brand’s textured parol, envelopes and wheel. Keep Android, download, gameplay and install links immediately available. Follow with the offline and privacy benefits.

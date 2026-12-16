@@ -4,8 +4,10 @@ import DownloadActions from '../DownloadActions.astro';
 import Icon from '../Icon.astro';
 import PhonePreview from '../PhonePreview.astro';
 import wheel from '../../assets/screenshots/wheel.png';
+import HeroSnowfall from '../HeroSnowfall';
 ---
 <section class="hero">
+  <HeroSnowfall client:load />
   <div class="wrap">
     <div class="copy">
       <h1>Give pamasko<br/>a spin.</h1>
@@ -54,8 +56,8 @@ import wheel from '../../assets/screenshots/wheel.png';
   </ul>
 </div>
 <style>
-  .hero { overflow:clip; }
-  .hero .wrap { display:grid; grid-template-columns:51% 49%; align-items:center; padding-block:clamp(2rem,4vw,4rem); }
+  .hero { overflow:clip; position:relative; }
+  .hero .wrap { position:relative; display:grid; grid-template-columns:51% 49%; align-items:center; padding-block:clamp(2rem,4vw,4rem); }
   h1 { font-size:clamp(3rem,6.65vw,6rem); line-height:1.01; letter-spacing:-.045em; color:var(--color-pine); }
   .copy p { text-wrap:balance; max-width:23em; font-size:clamp(1.1rem,1.5vw,1.31rem); line-height:1.5; margin:1.5rem 0 2rem; }
   .art { position:relative; aspect-ratio:600/640; }
