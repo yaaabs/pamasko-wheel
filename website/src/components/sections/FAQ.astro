@@ -1,34 +1,49 @@
 ---
+import Icon from '../Icon.astro';
 import { release } from '../../config/release';
 const questions = [
-  ['What is Pamasko Wheel?', 'It’s a Christmas gift wheel for family gatherings. The host sets the gifts, operates the wheel and hands out each gift in person. The app doesn’t accept payments or transfer money.'],
-  ['Is it free to download?', 'Yes. The Android beta is free to download from GitHub. You supply the gifts.'],
-  ['How do I install the APK?', 'Open this page on your Android phone, download the APK and open it in Downloads.', { label: 'See the full guide.', href: '#install' }],
-  ['Why does Android ask for permission?', 'Android limits which apps can install software outside Google Play. Only allow a source you trust, and turn the permission off again after installation.'],
-  ['Is it on Google Play?', 'A Google Play release is planned. There’s no confirmed date yet. The Android beta is available from GitHub.'],
-  ['Can I use it without internet?', 'Yes. Once installed, the wheel and gift history work offline. Downloads, updates and sending feedback may require internet access.'],
-  ['Which mode should I choose?', 'Choose Random to decide after each turn whether a gift stays on the wheel. Choose Budgeted to set the quantities in advance and use each gift once.'],
-  ['Where is my gift history stored?', 'History stays on your device. Clearing app data or uninstalling can erase it.'],
-  ['How do I update the app?', 'Check the GitHub releases for a newer version. Install the update over the existing app. If Android rejects the update, contact support before uninstalling to avoid losing your history.', { label: 'Browse releases.', href: release.releases }],
-  ['Is there an iPhone version?', 'The current download is for Android only. APK files won’t install on an iPhone.'],
-  ['How do I report a problem?', 'Use Report a bug in the app’s Settings or email support. Tell us what happened and which app version you used. Leave out private details.', { label: release.support, href: 'mailto:' + release.support }],
+  ['Is Pamasko Wheel free?', 'Yes. The host supplies the gifts and hands them out in person. The app doesn’t take payments or transfer money.'],
+  ['Which devices are supported?', 'The beta is available for Android as an APK from GitHub. It isn’t on Google Play, and APK files won’t install on iPhones.'],
+  ['How do I install or update the app?', 'Open the APK from Downloads. Android may ask for permission to install from that source. For updates, install the newer APK over the existing app. If that fails, contact support before uninstalling to avoid losing your history.', { label: 'Installation guide', href: '#install' }, { label: 'GitHub releases', href: release.releases }],
+  ['Can I play offline?', 'Yes. Once installed, you can play without internet or an account. Downloads and updates require internet access.'],
+  ['What’s the difference between Random and Budgeted?', 'In Random, you decide whether to keep an amount after each spin. In Budgeted, you set quantities in advance and each spin uses one gift.'],
+  ['Where is my gift history stored?', 'Gifts, settings and results stay on your phone. Clearing app data or uninstalling can erase them.', { label:'Privacy details', href:'/privacy/' }],
 ] as const;
 ---
-<section id="faq" class="wrap block-space grid items-start gap-10 lg:grid-cols-[35%_1fr]">
-  <div><p class="eyebrow">FAQ</p><h2>Before you spin</h2></div>
-  <div>
-    {questions.map(([question, answer, link]) => (
-      <details class="border-b border-forest/20">
-        <summary class="flex items-center justify-between gap-4 py-5 font-display text-xl font-bold">{question}</summary>
-        <p class="pb-6 text-muted">
-          {answer}{link && <>{' '}<a class="link" href={link.href}>{link.label}</a></>}
-        </p>
-      </details>
-    ))}
-  </div>
+<section id="faq" class="wrap block-space">
+  <h2>Frequently asked questions</h2>
+  {questions.map(([question, answer, first, second]) => (
+    <details name="questions">
+      <summary>{question}<Icon name="plus" /><Icon name="minus" /></summary>
+      <p>{answer}
+        {first && <a class="link" href={first.href}>{first.label}</a>}
+        {second && <a class="link" href={second.href}>{second.label}</a>}
+      </p>
+    </details>
+  ))}
+  <p class="mt-6">Still have questions? <a class="link" href={`mailto:${release.support}`}>Contact support</a></p>
 </section>
+<script>
+  const header = document.querySelector('header')!;
+  for (const item of document.querySelectorAll<HTMLDetailsElement>('#faq details')) {
+    item.addEventListener('toggle', () => {
+      // Closing a longer answer above this one can lift it behind the header.
+      if (item.open && item.getBoundingClientRect().top < header.getBoundingClientRect().bottom) {
+        item.scrollIntoView({ block:'start', behavior:'instant' });
+      }
+    });
+  }
+</script>
 <style>
-  summary::after { content: '+'; font: 1.5rem var(--font-sans); }
-  details[open] summary::after { content: '−'; }
-  summary:hover { color:var(--color-red); }
+  section { max-width:50rem; }
+  h2 { margin-bottom:2rem; }
+  details { border-bottom:1px solid var(--color-rule); }
+  details:first-of-type { border-top:1px solid var(--color-rule); }
+  summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.25rem; font:700 clamp(1.08rem,2vw,1.3rem)/1.3 var(--font-display); }
+  details:not([open]) summary :global(svg:last-child),
+  details[open] summary :global(svg:first-child) { display:none; }
+  summary:hover, details[open] summary { color:var(--color-red); }
+  details p { max-width:65ch; color:var(--color-muted); padding-bottom:1.25rem; }
+  a { display:inline-flex; min-height:44px; align-items:center; color:var(--color-pine); font-weight:600; }
+  details a { display:flex; width:fit-content; }
 </style>

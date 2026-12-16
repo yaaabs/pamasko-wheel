@@ -15,7 +15,7 @@ const share = new URL('/share.jpg', Astro.site ?? Astro.url);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#073927" />
+    <meta name="theme-color" content="#fff9ef" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -39,11 +39,12 @@ const share = new URL('/share.jpg', Astro.site ?? Astro.url);
     <main id="main"><slot /></main>
     <footer class="dark-section">
       <div class="wrap flex flex-wrap items-center justify-between gap-3 border-t border-white/20 py-7 text-sm">
-        <span>© {new Date().getFullYear()} {release.name} · Google Play is a trademark of Google LLC.</span>
+        <span>© {new Date().getFullYear()} {release.name}</span>
         <nav aria-label="Footer" class="flex flex-wrap gap-x-5">
-          <a href="/#install">Install guide</a>
+          <a href={release.url}>Download APK</a>
+          <a href="/#install">Install APK</a>
           <a href="/privacy/">Privacy</a>
-          <a href={release.notes}>GitHub release</a>
+          <a href={release.releases}>GitHub releases</a>
           <a href={`mailto:${release.support}`}>Contact support</a>
         </nav>
       </div>

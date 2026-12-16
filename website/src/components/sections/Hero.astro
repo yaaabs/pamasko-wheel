@@ -1,96 +1,93 @@
 ---
-import PhonePreview from '../PhonePreview.astro';
+import GiftSeal from '../GiftSeal.astro';
 import DownloadActions from '../DownloadActions.astro';
 import Icon from '../Icon.astro';
+import PhonePreview from '../PhonePreview.astro';
 import wheel from '../../assets/screenshots/wheel.png';
-import { release } from '../../config/release';
 ---
-<section class="dark-section hero">
-  <div class="wrap grid items-center md:grid-cols-[55%_45%]">
+<section class="hero">
+  <div class="wrap">
     <div class="copy">
-      <p class="eyebrow flex items-center gap-3"><span></span> Android early access</p>
-      <h1>Pamasko,<br /><em>with a twist.</em></h1>
-      <p class="intro">Set your Christmas gifts, spin the wheel, and give everyone a moment to remember. Works offline, wherever you celebrate.</p>
-      <DownloadActions guide />
-      <p class="store"><Icon name="store" /> Google Play <span>·</span> {release.play.status}</p>
+      <h1>Give pamasko<br/>a spin.</h1>
+      <p>Choose your peso amounts, then spin the wheel for each person’s Christmas gift.</p>
+      <DownloadActions play />
     </div>
-    <div class="stage">
-      <svg class="art" viewBox="0 0 540 640" fill="none" aria-hidden="true">
+    <div class="art">
+      <svg viewBox="0 0 600 640" aria-hidden="true">
         <defs>
-          <path id="spark" d="M0-17Q1-1 13 0Q1 1 0 17Q-1 1-13 0Q-1-1 0-17" fill="#ffcf72" />
-          <g id="envelope">
-            <rect width="116" height="76" rx="6" fill="#a21e34" />
-            <path d="M2 73 53 32Q58 28 63 32L114 73" fill="#c5333d" stroke="#ed7860" />
-            <path d="M1 5Q1 1 6 1H110Q115 1 115 5L63 45Q58 49 53 45Z" fill="#d94443" stroke="#ffcb70" stroke-width="2" />
-            <circle cx="58" cy="43" r="12" fill="#ffce70" />
-            <path d="M58 35 60 41 66 43 60 45 58 51 56 45 50 43 56 41Z" fill="#b92c37" />
-          </g>
+          <path id="spark" d="M0-29 Q3-3 23 0 Q3 3 0 29 Q-3 3-23 0 Q-3-3 0-29" />
+          <linearGradient id="paper" x2=".3" y2="1">
+            <stop stop-color="#ef4e39"/><stop offset="1" stop-color="#aa192b"/>
+          </linearGradient>
         </defs>
-        <g stroke="#ffd48a" opacity=".26">
-          <circle cx="270" cy="330" r="212"/>
-          <circle cx="270" cy="330" r="249" stroke-dasharray="3 8"/>
+        <g fill="#e5a126">
+          <use href="#spark" transform="translate(92 202) scale(1.2)"/>
+          <use href="#spark" transform="translate(121 162) scale(.45)"/>
+          <use href="#spark" transform="translate(514 270)"/>
+          <use href="#spark" transform="translate(549 232) scale(.55)"/>
         </g>
-        <g class="lantern">
-          <path d="M462 0V80" stroke="#f9c267" stroke-width="2"/>
-          <circle cx="462" cy="124" r="48" stroke="#efb457" stroke-width="4"/>
-          <path d="M462 67 476 107 518 108 485 134 497 175 462 151 427 175 439 134 406 108 448 107Z" fill="#ffdb86" stroke="#e8a23b" stroke-width="2"/>
-          <path d="M462 124V67L476 107ZM462 124 518 108 485 134ZM462 124 497 175 462 151ZM462 124 427 175 439 134ZM462 124 406 108 448 107Z" fill="#ffb53d"/>
-          <path d="m427 174-15 48 12-9 8 12-5-51m70 0 15 48-12-9-8 12 5-51" fill="#d94840"/>
+        <g transform="rotate(-6 300 340)">
+          <path d="M67 359 L284 183 Q300 170 316 183 L533 359 V576 H67Z" fill="#861827"/>
+          <path d="M75 359 L288 191 Q300 181 312 191 L525 359" fill="none" stroke="#e7a640" stroke-width="3"/>
         </g>
-        <use href="#spark" transform="translate(70 180) scale(1.3)" />
-        <use href="#spark" transform="translate(103 149) scale(.48)" />
-        <use href="#spark" transform="translate(482 375) scale(.9)" />
-        <use href="#spark" transform="translate(506 350) scale(.48)" />
-        <use href="#spark" transform="translate(83 563) scale(.52)" />
-        <use href="#spark" transform="translate(417 545) scale(1.2)" />
-        <use href="#spark" transform="translate(446 559) scale(.45)" />
-        <use href="#envelope" transform="translate(28 437) rotate(-16 58 38)"/>
-        <use href="#envelope" transform="translate(55 465) rotate(9 58 38) scale(.88)"/>
       </svg>
-      <div class="device"><PhonePreview src={wheel} alt="Pamasko Wheel with six peso amounts, a Spin button and prize settings" hero /></div>
+      <div class="phone-wrap">
+        <PhonePreview src={wheel} alt="Pamasko Wheel on Android with six peso amounts and a Spin button" hero />
+      </div>
+      <svg viewBox="0 0 600 640" aria-hidden="true">
+        <g transform="rotate(-6 300 340)">
+          <path d="M67 357 L300 497 533 357 V583 Q533 595 521 595 H79 Q67 595 67 583Z" fill="url(#paper)"/>
+          <path d="M67 357 L300 497 533 357" stroke="#ffcc70" stroke-width="4" fill="none"/>
+          <path d="M68 588 L275 471 Q300 456 325 471 L532 588 Q531 595 521 595 H79Q69 595 68 588" fill="url(#paper)" stroke="#f67a53" stroke-width="2"/>
+          <path d="M80 370 V582 H520 V370" fill="none" stroke="#ffcf75" stroke-width="2"/>
+          <GiftSeal />
+        </g>
+      </svg>
     </div>
   </div>
 </section>
-<div id="features" class="border-b border-pine/15 bg-[#fff1d5]">
-  <ul class="wrap flex flex-wrap justify-around gap-4 py-7 font-display font-bold text-forest">
-    <li><Icon name="offline" />Works offline</li>
+<div id="features">
+  <ul class="wrap">
+    <li><Icon name="offline" />Works offline after install</li>
     <li><Icon name="user" />No account required</li>
-    <li><Icon name="phone" />History stays on your device</li>
+    <li><Icon name="phone" />Gift history stays on your phone</li>
   </ul>
 </div>
 <style>
-  .hero { overflow: hidden; background: radial-gradient(ellipse at 73% 58%, #15533c, transparent 51%), var(--color-pine); }
-  .copy { padding: 4rem 0; }
-  .eyebrow span { width: 2rem; height: 2px; background: currentColor; }
-  h1 { font-size: clamp(3.75rem, 7.4vw, 6.6rem); line-height: .98; letter-spacing: -.062em; }
-  em { font-family: Georgia, serif; color: var(--color-gold); font-weight: 400; letter-spacing: -.06em; }
-  .intro { max-width: 29rem; font-size: clamp(1.05rem,1.5vw,1.22rem); color: #f5f2e4; margin: 1.65rem 0 2rem; }
-  .store, li { display: flex; align-items: center; gap: .65rem; }
-  .store { font-size: .92rem; margin-top: 1.25rem; color: #f2e8cf; }
-  .stage { position: relative; display: grid; place-items: center; padding-block: clamp(2.5rem, 4.7vw, 4rem); }
-  .device { position: relative; width: clamp(12.5rem, 21vw, 17rem); }
-  .art { position: absolute; width: 106%; top: 0; pointer-events: none; }
-  @media (prefers-reduced-motion: no-preference) {
-    .lantern { transform-origin: 462px 0; animation: sway 2s ease-in-out 2 alternate; }
-    .device { animation: appear .45s ease-out; }
+  .hero { overflow:clip; }
+  .hero .wrap { display:grid; grid-template-columns:51% 49%; align-items:center; padding-block:clamp(2rem,4vw,4rem); }
+  h1 { font-size:clamp(3rem,6.65vw,6rem); line-height:1.01; letter-spacing:-.045em; color:var(--color-pine); }
+  .copy p { text-wrap:balance; max-width:23em; font-size:clamp(1.1rem,1.5vw,1.31rem); line-height:1.5; margin:1.5rem 0 2rem; }
+  .art { position:relative; aspect-ratio:600/640; }
+  .art > svg { position:absolute; width:100%; inset:0; }
+  .art > svg:last-child { filter:drop-shadow(0 14px 10px #601a001c); }
+  .phone-wrap { position:absolute; width:43%; left:27%; top:4%; transform:rotate(5deg); }
+  @supports (animation-timeline:view()) {
+    @media (prefers-reduced-motion:no-preference) {
+      .hero { view-timeline:--gift; }
+      .phone-wrap { animation:pack linear both; animation-timeline:--gift; animation-range:exit 0% exit 75%; }
+    }
   }
-  @keyframes sway { to { transform: rotate(2deg) } }
-  @keyframes appear { from { transform: translateY(10px) } }
-  @media (max-width: 63.99rem) {
-    .art { width: 119%; }
-    .copy { padding: 3rem 0; }
-    .copy :global(.button) { padding-inline: .95rem; font-size: .95rem; }
+  @keyframes pack { to { transform:translateY(8%) rotate(-4deg); } }
+  #features { background:var(--color-pine); color:var(--color-cream); }
+  ul,li { display:flex; align-items:center; justify-content:space-around; }
+  ul { padding:1.75rem 0; gap:1rem; }
+  li { gap:.75rem; font:700 1.06rem var(--font-display); }
+  li :global(svg) { color:var(--color-gold); flex-shrink:0; }
+  @media(max-width:22rem) {
+    .copy :global(.secondary svg) { display:none; }
   }
-  @media (max-width: 47.99rem) {
-    .copy { text-align: center; padding: 3.25rem 0 0; }
-    .intro { margin: 1.25rem auto 1.5rem; }
-    .eyebrow, .store, .copy :global(.downloads > div) { justify-content:center; }
-    .eyebrow span { display: none; }
-    .store { margin-top: .65rem; }
-    h1 { font-size: clamp(3rem, 13.7vw, 5rem); }
-    .stage { width: min(100%, 27rem); margin: 1.5rem auto 0; }
-    .art { width: 111%; }
-    .device { width: min(54%,14rem); }
-    ul { flex-direction: column; align-content: center; }
+  @media(max-width:63.99rem) {
+    .copy :global(.button) { font-size:.95rem; padding-inline:.8rem; }
+    li { font-size:.94rem; }
+  }
+  @media(max-width:47.99rem) {
+    .hero .wrap { display:flex; flex-direction:column; text-align:center; padding-block:2rem 1.5rem; }
+    h1 { font-size:clamp(2.65rem,11.6vw,4.6rem); }
+    .copy p { margin:1rem auto 1.4rem; max-width:21em; font-size:1.05rem; }
+    .copy :global(.downloads > div) { justify-content:center; gap:.3rem; }
+    .copy :global(.button) { width:auto; }
+    .art { width:min(100%,25rem); margin-top:1.6rem; }
+    ul { flex-direction:column; width:fit-content; align-items:flex-start; }
   }
 </style>

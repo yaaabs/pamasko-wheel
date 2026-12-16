@@ -6,7 +6,7 @@ import Icon from './Icon.astro';
 import DownloadActions from './DownloadActions.astro';
 
 const links = [
-  ['Features', 'features'], ['How to play', 'play'], ['Install guide', 'install'], ['FAQ', 'faq'],
+  ['How to play', 'play'], ['Game modes', 'modes'], ['Install APK', 'install'], ['FAQ', 'faq'],
 ];
 ---
 <a class="skip" href="#main">Skip to content</a>
@@ -16,13 +16,13 @@ const links = [
       <Image src={mark} width={38} densities={[1, 2]} alt="" loading="eager" />
       {release.name}
     </a>
-    <nav class="hidden gap-8 lg:flex" aria-label="Main">
+    <nav class="hidden gap-7 lg:flex" aria-label="Main">
       {links.map(([label, id]) => <a href={`/#${id}`}>{label}</a>)}
     </nav>
     <div class="flex items-center gap-2">
       <DownloadActions compact />
       <details class="lg:hidden">
-        <summary aria-label="Navigation menu"><Icon name="menu" /></summary>
+        <summary aria-label="Navigation menu"><Icon name="menu" /><Icon name="close" /></summary>
         <nav aria-label="Mobile">
           {links.map(([label, id]) => <a href={`/#${id}`}>{label}</a>)}
           <a href="/privacy/">Privacy</a>
@@ -32,6 +32,47 @@ const links = [
   </div>
 </header>
 <script>
+  const heroDownload = document.querySelector('.hero .downloads a');
+  const headerDownload = document.querySelector<HTMLElement>('header .downloads');
+  const header = document.querySelector('header')!;
+  const links = document.querySelectorAll<HTMLAnchorElement>('header nav a');
+  let downloadObserver: IntersectionObserver | undefined;
+  let sectionObserver: IntersectionObserver | undefined;
+
+  function observeHeader() {
+    downloadObserver?.disconnect();
+    sectionObserver?.disconnect();
+    const height = header.offsetHeight;
+    if (heroDownload && headerDownload) {
+      downloadObserver = new IntersectionObserver(([entry]) => {
+        headerDownload.toggleAttribute('data-duplicate', entry.intersectionRatio >= 1);
+      }, { threshold:1, rootMargin:`-${height}px 0px 0px` });
+      downloadObserver.observe(heroDownload);
+    }
+
+    // Keep the section marker below the sticky header even on landscape phones.
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const marker = Math.max(height + 8, Math.ceil(padding) + 2, Math.round(innerHeight * .2));
+    const bottom = Math.max(0, innerHeight - marker - 1);
+    const visible = new Set<string>();
+    sectionObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const hash = '#' + entry.target.id;
+        if (entry.isIntersecting) visible.add(hash);
+        else visible.delete(hash);
+      }
+      const current = Array.from(links).find(link => visible.has(link.hash));
+      for (const link of links) {
+        if (link.hash === current?.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }, { rootMargin:`-${marker}px 0px -${bottom}px` });
+    for (const section of document.querySelectorAll('main section[id]')) sectionObserver.observe(section);
+  }
+  if ('IntersectionObserver' in window) {
+    observeHeader();
+    window.addEventListener('resize', observeHeader);
+  }
   const menu = document.querySelector('header details');
   if (menu instanceof HTMLDetailsElement) {
     document.addEventListener('click', (event) => {
@@ -51,28 +92,61 @@ const links = [
 <style>
   .skip { position: fixed; left: 1rem; top: -8rem; background: white; color: var(--color-pine); padding: 1rem; z-index: 30; }
   .skip:focus { top: .5rem }
-  header { position: sticky; top: 0; background: var(--color-pine); color: var(--color-cream); z-index: 20; border-bottom: 1px solid #ffffff26; }
-  header > div { min-height: 5rem; }
+  header { position:sticky; top:0; padding-top:max(16px, env(safe-area-inset-top)); color:var(--color-pine); z-index:20; }
+  header::before {
+    content:'';
+    position:absolute;
+    inset:0 0 55%;
+    backdrop-filter:blur(6px);
+    mask-image:linear-gradient(black 50%,transparent);
+    pointer-events:none;
+  }
+  header > div {
+    position:relative;
+    min-height:4.25rem;
+    padding:0 1.25rem;
+    background:var(--color-paper);
+    border:1px solid var(--color-rule);
+    border-radius:1.25rem;
+    box-shadow:0 5px 18px #0739270b;
+  }
+  header :global([data-duplicate]:not(:focus-within)) { display:none; }
+  @media(min-width:64rem) {
+    header > div { display:grid; grid-template-columns:1fr auto 1fr; }
+    header > div > div { justify-self:end; }
+  }
+  @media (scripting:none) { header { position:relative; } }
   .brand { font: 700 1.35rem var(--font-display); letter-spacing: -.04em; }
-  nav a { display: flex; align-items:center; min-height: 44px; font-size: .96rem; font-weight: 600; }
-  nav a:hover { color: var(--color-gold); }
+  nav a { position:relative; display: flex; align-items:center; min-height: 44px; font-size: .96rem; font-weight: 600; }
+  nav a:hover, nav a[aria-current] { color:var(--color-red); }
+  nav a::after { content:''; position:absolute; bottom:4px; left:0; width:1.75rem; height:2px; background:currentColor; transform:scaleX(0); transform-origin:left; }
+  nav a[aria-current]::after { transform:scaleX(1); }
+  @media(prefers-reduced-motion:no-preference) {
+    nav a::after { transition:transform .18s ease-out; }
+    details[open] nav { animation:arrive .2s ease-out; }
+  }
   summary { display:grid; place-items:center; width:44px; height:44px; cursor:pointer; }
+  details:not([open]) summary :global(svg:last-child),
+  details[open] summary :global(svg:first-child) { display:none; }
   details nav {
     position:absolute;
-    inset:100% 0 auto;
-    max-height:calc(100dvh - 100% - 1px);
+    inset:calc(100% + 6px) 0 auto;
+    border:1px solid var(--color-rule);
+    border-radius:1.25rem;
+    max-height:calc(100dvh - 100% - 2.5rem);
     overflow-y:auto;
     padding: .5rem 6% 1rem;
-    background:var(--color-pine);
+    background:var(--color-paper);
     box-shadow: 0 12px 18px #0002;
   }
   @media (max-width: 40rem) {
     .brand { font-size: clamp(.93rem,4.3vw,1.2rem); gap: .3rem; }
     .brand img { width: 27px; }
-    header > div { min-height: 4.25rem; }
+    header { padding-top:max(8px,env(safe-area-inset-top)); }
+    header > div { width:calc(100% - 1rem); min-height:3.75rem; padding:0 .25rem 0 .65rem; }
   }
   @media (max-width: 23rem) {
-    .brand { max-width: 6.25rem; line-height: 1; }
-    header > div { width: calc(100% - 1.25rem); }
+    header:has(:global(.downloads:not([data-duplicate]))) .brand { max-width: 6.25rem; line-height: 1; }
+    header > div { width: calc(100% - .75rem); padding-left:.4rem; gap:.25rem; }
   }
 </style>

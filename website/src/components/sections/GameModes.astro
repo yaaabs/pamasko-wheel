@@ -1,24 +1,24 @@
 ---
+import Icon from '../Icon.astro';
 import PhonePreview from '../PhonePreview.astro';
 import editor from '../../assets/screenshots/editor.png';
 import review from '../../assets/screenshots/review.png';
 ---
-<section class="dark-section">
+<section id="modes" class="dark-section">
   <div class="wrap block-space modes">
     <div>
-      <p class="eyebrow">Two ways to play</p>
-      <h2>Give at your own pace.</h2>
+      <h2>Choose how to give</h2>
       <fieldset>
         <legend class="sr-only">Choose a mode to preview</legend>
-        <label><input type="radio" name="mode" value="random" checked />Random</label>
-        <label><input type="radio" name="mode" value="budgeted" />Budgeted</label>
+        <label><input type="radio" name="mode" value="random" checked /><Icon name="check" />Random</label>
+        <label><input type="radio" name="mode" value="budgeted" /><Icon name="check" />Budgeted</label>
       </fieldset>
       <div class="random">
-        <p>Give each entry an equal chance. After a spin, keep the selected amount on the wheel or take it out for the next turn.</p>
+        <p>Choose your gift amounts. After each spin, decide whether to keep the selected amount on the wheel or remove it.</p>
         <div class="example"><PhonePreview src={editor} alt="Edit prizes to add or remove amounts in Random mode" /></div>
       </div>
       <div class="budgeted">
-        <p>Set how many gifts you have at each amount. Check the total and starting odds before you play. Each spin uses one gift from the remaining pool.</p>
+        <p>Set how many gifts you have at each amount. Review your total budget before you play. Each spin takes one gift from the remaining pool.</p>
         <div class="example"><PhonePreview src={review} alt="A ₱3,600 budget with 20 gifts and starting odds" /></div>
       </div>
     </div>
@@ -26,20 +26,42 @@ import review from '../../assets/screenshots/review.png';
 </section>
 <style>
   .modes { position:relative; min-height: 39rem; display:grid; align-items:center; grid-template-columns: 48% 1fr; }
-  fieldset { display:flex; flex-wrap:wrap; gap: .5rem; margin: 2rem 0 1.25rem; }
-  label { display:flex; align-items:center; gap:.5rem; cursor:pointer; border:1px solid #ffffff75; border-radius:2rem; padding:.65rem 1rem; font:700 1rem var(--font-display); min-height:46px; }
+  fieldset { position:relative; display:flex; width:fit-content; max-width:100%; border:1px solid #ffffff60; border-radius:var(--radius-control); padding:4px; margin: 2rem 0 1.25rem; }
+  label {
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-width:min(9.5rem,41vw);
+    min-height:48px;
+    gap:.4rem;
+    cursor:pointer;
+    border-radius:10px;
+    font:700 1rem var(--font-display);
+  }
+  label:hover { background:#195840; }
   label:has(:checked) { background:var(--color-gold); color:var(--color-pine); }
-  label:focus-within { outline: 3px solid white; outline-offset: 4px; }
-  input { accent-color: var(--color-pine); }
+  label:focus-within { outline:3px solid white; outline-offset:4px; }
+  input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+  label :global(svg) { display:none; width:18px; }
+  label:has(:checked) :global(svg) { display:block; }
+  @media(prefers-reduced-motion:no-preference) {
+    label:has(:checked) :global(svg) { animation:arrive .18s ease-out; }
+    .example :global(.phone) { animation:arrive .35s ease-out; }
+  }
+  @media(forced-colors:active) {
+    label:has(:checked) { border:2px solid Highlight; }
+  }
+  .random p, .budgeted p { min-height:7em; max-width:26em; }
   fieldset:has([value="random"]:checked) ~ .budgeted,
   fieldset:has([value="budgeted"]:checked) ~ .random { display:none; }
-  .example { width:14rem; }
+  .example { width:15rem; }
   @supports selector(:has(*)) {
-    .example { position:absolute; top:50%; right:14%; transform:translateY(-50%); }
+    .example { position:absolute; top:50%; right:12%; transform:translateY(-50%); }
   }
   @media (max-width: 47.99rem) {
     .modes { display:block; min-height:0; }
     .example { position:static; transform:none; margin: 2rem auto 0; width:12.5rem; }
-    label { padding-inline: .75rem; }
+    label { padding-inline:.35rem; }
   }
 </style>

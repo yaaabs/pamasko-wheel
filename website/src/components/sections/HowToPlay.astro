@@ -9,23 +9,136 @@ const steps = [
   { title: 'Reveal the gift', text: 'Read the result together, then hand over the gift in person. The app keeps a record for you.', src: result, alt: 'A ₱50 gift result' },
 ];
 ---
-<section id="play" class="wrap block-space text-center">
-  <p class="eyebrow">How to play</p>
-  <h2>From the first spin to the last gift.</h2>
-  <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
-    {steps.map(({ title, text, src, alt }, i) => (
-      <li>
-        <div class="preview"><Image src={src} alt={alt} widths={[230,360,460]} sizes="230px" /></div>
-        <h3 class="mt-6">{i+1}. {title}</h3>
-        <p class="mx-auto mt-3 max-w-xs text-muted">{text}</p>
-      </li>
-    ))}
-  </ol>
+<section id="play">
+  <div class="scene wrap">
+    <div class="story">
+      <h2>How to play</h2>
+      <ol>
+        {steps.map(({ title, text, src, alt }, i) => (
+          <li>
+            <h3>
+              <span class="static-title"><span class="number">0{i+1}</span>{title}</span>
+              <button type="button" disabled><span class="number">0{i+1}</span>{title}</button>
+            </h3>
+            <p>{text}</p>
+            <Image src={src} alt={alt} widths={[250,360,500,680]} sizes="260px" />
+          </li>
+        ))}
+      </ol>
+      <a class="link inline-flex items-center min-h-11" href="#watch">Watch a round in 60 seconds</a>
+    </div>
+    <div class="device" aria-hidden="true"><div class="screens"></div></div>
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="183" stroke="#d8c39e" stroke-width="8" stroke-dasharray="1 9"/>
+      <circle cx="200" cy="200" r="166" stroke="#e3d5b9" stroke-width="2"/>
+      <path class="arc" d="M306.7 72.84 A166 166 0 0 1 306.7 327.16" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>
+      {steps.map((_, i) => (
+        <circle class="stop" cx="366" cy="200" r="5" transform={`rotate(${(i-1)*50} 200 200)`} />
+      ))}
+    </svg>
+  </div>
 </section>
+<script>
+  const section = document.querySelector<HTMLElement>('#play')!;
+  const scene = section.querySelector<HTMLElement>('.scene')!;
+  const screens = scene.querySelector<HTMLElement>('.screens')!;
+  const stops = scene.querySelectorAll('.stop');
+  const rows = Array.from(scene.querySelectorAll('li'));
+  const images = rows.map(row => row.querySelector('img')!);
+  const buttons = Array.from(section.querySelectorAll('button'));
+  // Sticky positioning changes offsetTop as the page scrolls. Measure its CSS inset instead.
+  const stickyInset = () => parseFloat(getComputedStyle(scene).top);
+  const desktop = matchMedia('(min-width: 60rem) and (min-height: 46rem) and (prefers-reduced-motion: no-preference)');
+  let pending = 0;
+  let active = -1;
+
+  function renderStep() {
+    pending = 0;
+    const bounds = section.getBoundingClientRect();
+    const travel = bounds.height - scene.offsetHeight;
+    const progress = Math.min(1, Math.max(0, (stickyInset() - bounds.top) / travel));
+    const index = Math.round(progress * (buttons.length - 1));
+    if (scene.style.getPropertyValue('--progress') === String(progress)) return;
+    scene.style.setProperty('--progress', String(progress));
+    if (active === index) return;
+    active = index;
+    screens.style.transform = `translateX(${-100 * index}%)`;
+    stops.forEach((stop, i) => stop.classList.toggle('current', i === index));
+    buttons.forEach((button, i) => {
+      if (i === index) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+  }
+
+  function schedule() {
+    if (!pending) pending = requestAnimationFrame(renderStep);
+  }
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    const travel = section.offsetHeight - scene.offsetHeight;
+    window.scrollBy({ top: section.getBoundingClientRect().top - stickyInset() + travel * i / (buttons.length - 1) });
+  }));
+
+  function configure() {
+    section.classList.toggle('interactive', desktop.matches);
+    buttons.forEach(button => button.disabled = !desktop.matches);
+    if (desktop.matches) {
+      // One opaque strip keeps adjacent screens touching even during a reversal.
+      screens.append(...images);
+      renderStep();
+      window.addEventListener('scroll', schedule, { passive:true });
+      window.addEventListener('resize', schedule);
+      schedule();
+    } else {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(pending);
+      pending = 0;
+      active = -1;
+      images.forEach((image, i) => rows[i].append(image));
+      scene.style.removeProperty('--progress');
+      buttons.forEach(button => button.removeAttribute('aria-current'));
+    }
+  }
+  desktop.addEventListener('change', configure);
+  configure();
+</script>
 <style>
-  .preview { background: #f6e6c7; border-radius: 1.25rem; height: 17rem; display: flex; justify-content: center; overflow: hidden; }
-  li:nth-child(2) .preview { background: #dceadb; }
-  li:last-child .preview { background:#f6d8d2; }
-  .preview img { width: min(84%, 14.5rem); height: auto; align-self: flex-start; margin-top: 2rem; border-radius: 1.75rem; border: 5px solid #222a24; box-shadow: 0 8px 24px #32180022; }
-  li:last-child img { align-self: center; margin-top: 0; }
+  .scene { padding-block:4rem; text-align:center; }
+  svg, .device { display:none; }
+  ol { display:grid; gap:2.5rem; margin-top:2rem; }
+  button:disabled, .interactive .static-title { display:none; }
+  button, .static-title { display:flex; align-items:center; justify-content:center; gap:1rem; min-height:48px; width:100%; }
+  .number { color:var(--color-red); font:700 1.25rem var(--font-display); font-variant-numeric:tabular-nums; }
+  li p { max-width:23rem; margin:.5rem auto 1.5rem; color:var(--color-muted); }
+  img { margin:auto; width:min(65%,14rem); border:6px solid #202722; border-radius:13% / 6%; box-shadow:0 16px 38px #54270024; }
+  @media(min-width:52rem) {
+    ol { grid-template-columns:repeat(3,1fr); }
+  }
+  .interactive { height:215vh; }
+  .interactive .scene { position:sticky; top:5.75rem; height:calc(100vh - 5.75rem); padding:0; display:flex; align-items:center; justify-content:end; text-align:left; }
+  .interactive .story { width:44%; }
+  .interactive ol { display:block; margin-block:1.25rem .5rem; }
+  .interactive li { border-top:1px solid #d8cdba; padding:.6rem 0; }
+  .interactive button { justify-content:start; cursor:pointer; }
+  .interactive li p { margin:0 0 0 3.5rem; }
+  .interactive button:hover, button[aria-current] { color:var(--color-red); }
+  button[aria-current] span { background:var(--color-red); color:white; }
+  .number { display:grid; place-items:center; width:2.5rem; height:2.5rem; border-radius:50%; }
+  .interactive svg, .interactive .device { display:block; position:absolute; left:25%; top:50%; translate:-50% -50%; }
+  .interactive svg { width:min(53%,70vh); fill:none; color:var(--color-red); }
+  .arc { stroke-dashoffset:calc(1 - var(--progress)); }
+  .stop { fill:var(--color-cream); stroke:currentColor; stroke-width:2; }
+  .stop.current { fill:currentColor; stroke:var(--color-gold); stroke-width:2.5; r:8px; }
+  .interactive .device {
+    z-index:1;
+    width:min(20vw,30vh,17rem);
+    overflow:hidden;
+    background:var(--color-paper);
+    border:6px solid #202722;
+    border-radius:13% / 6%;
+    box-shadow:0 16px 38px #54270024;
+  }
+  .screens { display:flex; transition:transform .35s cubic-bezier(.22,.7,.25,1); }
+  .screens img { flex:0 0 100%; width:100%; margin:0; border:0; border-radius:0; box-shadow:none; background:var(--color-paper); }
 </style>
