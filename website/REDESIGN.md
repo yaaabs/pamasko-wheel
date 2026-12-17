@@ -1,8 +1,16 @@
 # Pamasko Wheel landing page
 
-## PW-WEB-06 · Social preview and hero snowfall
+## Mobile navigation follow-up
 
-The share artwork is 1200 × 630 and includes an Android download call to action. The shared layout supplies the site name and image dimensions, while keeping page-specific descriptions and canonical URLs. The homepage hero uses a decorative React snowfall island that unmounts for reduced motion, a hidden page, or an offscreen hero.
+The sticky header opens into one panel with four section links, Privacy and the APK download. Short landscape screens use two columns. The desktop header marks the current section and shows the download when the hero action leaves view. The design draws on [Navbar Gallery](https://www.navbar.gallery/mobile-navigation), [21st](https://dev.21st.dev/%40mohitsapat/components/navbar/non-sticky-navbar), [Mobbin](https://mobbin.com/explore/mobile/ui-elements/tab-navigation) and [W3C disclosure navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/).
+
+Chrome checks covered 320, 375, 384, 390, 568, 768, 1024 and 1440px widths. They included APK visibility, Game modes navigation, Escape and focus return, outside dismissal, resizing, reduced motion, Privacy and opening without JavaScript. Safari and physical devices remain untested.
+
+## PW-WEB-06 · Social preview and homepage snowfall
+
+The share artwork is 1200 × 630 and includes an Android download call to action. The shared layout supplies the site name and image dimensions, while keeping page-specific descriptions and canonical URLs.
+
+December 17 follow-up — A fixed React canvas starts with 45–170 flakes distributed across the homepage viewport. It unmounts for reduced motion or a hidden page. The website verification passed. Chrome checks at 390px and 1440px confirmed initial coverage, continued rendering through the closing section, pointer pass-through and reduced-motion shutdown. The measurements below cover the earlier hero-only implementation.
 
 Local Chrome mobile Lighthouse 13.8.0 on December 16, 2026: the previous `refined.json` sample scored 100, LCP 1.59 s, CLS 0.004, TBT 0 ms and transfer 213,320 bytes; `snowfall.json` scored 99, LCP 2.03 s, CLS 0.004, TBT 0 ms and transfer 291,158 bytes. These are single lab samples, not field data. The extra React runtime increases transfer by approximately 78 KB. Run the documented PageSpeed checks on the deployed revision before release.
 

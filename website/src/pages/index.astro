@@ -3,6 +3,7 @@ import GiftSeal from '../components/GiftSeal.astro';
 import PhonePreview from '../components/PhonePreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
+import BackgroundSnowfall from '../components/BackgroundSnowfall';
 import HowToPlay from '../components/sections/HowToPlay.astro';
 import GameModes from '../components/sections/GameModes.astro';
 import InstallGuide from '../components/sections/InstallGuide.astro';
@@ -11,6 +12,7 @@ import DownloadActions from '../components/DownloadActions.astro';
 import wheel from '../assets/screenshots/wheel.png';
 ---
 <BaseLayout>
+  <BackgroundSnowfall client:load />
   <Hero />
   <HowToPlay />
   <GameModes />
@@ -43,6 +45,8 @@ import wheel from '../assets/screenshots/wheel.png';
   </section>
 </BaseLayout>
 <style>
+  /* Paint content above the fixed snow while leaving section backgrounds below it. */
+  :global(:where(main, footer) :where(.wrap)) { position:relative; }
   .privacy { background:var(--color-sand); padding-block:1.5rem; text-align:center; }
   .privacy a { display:inline-flex; min-height:44px; align-items:center; }
   .art span { position:absolute; z-index:1; left:-2.5rem; top:25%; transform:rotate(-15deg); }
